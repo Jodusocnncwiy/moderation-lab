@@ -11,7 +11,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <style>
-
 :root{
   --bg:#FFFFFF;--wash:#F3F0FF;--line:#DDD8F5;--ink:#0A1045;--ink2:#555B7A;--muted:#7C819C;
   --blue:#6C4BEF;--blue-soft:#DDD8F5;--coral:#D61FA3;--coral-soft:#F9DCF0;--hilite:#F9E900;--deep:#A3127B;--good:#2E9D63;--r:10px;
@@ -66,7 +65,8 @@ input[type=range]{width:100%;accent-color:var(--coral);height:28px}
 .panel{display:none}
 .panel.on{display:block}
 .panel h2{font-size:1.35rem;margin:0 0 6px;font-weight:900}
-.panel h3{font-size:1.05rem;margin:22px 0 6px;font-weight:700}
+.panel h3,.step h3{font-size:1.05rem;margin:18px 0 6px;font-weight:700}
+.step p{margin:6px 0}.step h2{font-size:1.35rem;margin:0 0 6px;font-weight:900}
 .panel p{margin:6px 0}
 .lead{color:var(--ink2)}
 .box{border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:12px 0;background:#fff}
@@ -147,7 +147,7 @@ table.anova td.nsc{color:#A3127B;font-weight:700}
 .score{font-size:1.1rem;font-weight:700;margin:10px 0}
 .qfoot{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 footer{max-width:1320px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px;color:var(--muted);font-size:.85rem}
-/* 第 7 頁 論文 */
+/* 第 7 章 論文 */
 #apaWrap{padding:18px 26px;overflow-y:auto;width:100%}
 .apa-head{display:flex;flex-direction:column;margin-bottom:6px}
 .apa-no{font-weight:700}
@@ -158,7 +158,7 @@ table.apa thead th{border-top:2px solid var(--ink);border-bottom:1px solid var(-
 table.apa td{padding:6px 8px;text-align:center;white-space:nowrap}
 table.apa td:first-child,table.apa th:first-child{text-align:left}
 table.apa tbody tr:last-child td{border-bottom:2px solid var(--ink)}
-table.apa i,.apa-note i,.para i,.rules i,table.anova i,.bugpara i,#bugExp i,.panel p i{font-family:"Times New Roman",serif;font-size:1.08em}
+table.apa i,.apa-note i,.para i,.rules i,table.anova i,.bugpara i,#bugExp i,.step p i,.keybig i,.keymid i,.fq i{font-family:"Times New Roman",serif;font-size:1.08em}
 .apa-note{font-size:.88rem;margin:6px 0 10px;color:var(--ink)}
 [data-src]{cursor:pointer;border-radius:5px;padding:0 3px;transition:background .12s}
 [data-src]:hover{background:#EDE8FF}
@@ -235,6 +235,71 @@ body.stage .srcbox{font-size:18px}
 body.stage .para{font-size:20px}
 body.stage .para-h{font-size:22px}
 body:not(.stage) .fsbtn{display:none}
+/* ===== v03 章節＋步驟 ===== */
+.stepbar{display:flex;align-items:center;gap:10px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:2}
+.stepbar .dots{display:flex;gap:8px;flex:1 1 auto;align-items:center}
+.stepbar .dot{width:14px;height:14px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer}
+.stepbar .dot.done{background:#B9AEF5}
+.stepbar .dot.cur{background:var(--blue);width:34px;border-radius:7px}
+.stepbar .slbl{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.stepbar .btn{white-space:nowrap}
+.btn:disabled{opacity:.35;cursor:default}
+.step{display:none}
+.step.on{display:block}
+.fq{font-size:1.4rem;font-weight:900;line-height:1.35;margin:2px 0 12px}
+.fq .num{color:var(--blue)}
+.keybig{font-size:1.5rem;font-weight:900;color:var(--blue);margin:6px 0}
+.keybig.coral{color:#A3127B}
+.keymid{font-size:1.1rem;font-weight:900;color:#4B32B8;margin:8px 0}
+.chips{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.chips span{background:var(--wash);border-radius:var(--r);padding:8px 14px;font-weight:700}
+.chips span b{color:var(--blue);margin-right:8px}
+.box.try{background:#FFF9FD}
+.box.try h3{color:#A3127B;margin-bottom:4px}
+.box.try p{margin:0}
+details.more{margin:12px 0;border:1px solid var(--line);border-radius:var(--r);padding:2px 14px;background:#fff}
+details.more summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--ink2)}
+details.more[open]{padding-bottom:10px}
+.btn.sm{min-height:30px;padding:2px 12px;font-size:.85rem;margin-left:4px}
+.sidefoot{margin-top:18px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+.sidefoot p{margin:4px 0}
+.sidefoot .btn.sm{margin-left:0}
+.viewrow .btn{padding:4px 12px}
+body.stage main{padding:16px 40px 16px}
+body.stage nav.tabs button{font-size:20px;padding:10px 9px 12px}
+body.stage .stepbar .btn{font-size:19px;min-height:44px}
+body.stage .stepbar .slbl{font-size:16px}
+body.stage .fq{font-size:32px}
+body.stage .keybig{font-size:34px}
+body.stage .keymid{font-size:24px}
+body.stage .chips span{font-size:24px;padding:10px 16px}
+body.stage .box.try h3{font-size:20px;margin-top:0}
+body.stage details.more summary{font-size:19px}
+body.stage .btn.sm{font-size:16px;min-height:34px;padding:2px 12px}
+body.stage .sidefoot{font-size:15px}
+body.stage .legend-row{font-size:18px}
+body.stage .step h3{font-size:24px}
+body.stage .step p{line-height:1.6}
+body.stage .quiz h2{font-size:30px;margin:0 0 4px}
+@media (max-width:900px){.stepbar .slbl{display:none}}
+
+.step.on{display:block}
+.step.quiz{max-width:none}
+.chips3{margin:6px 0 10px;padding-left:1.3em}
+.chips3 li{margin:4px 0;font-weight:700}
+.viewrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.shared{margin:6px 0}
+#chart3d{cursor:grab}
+body.stage .chips3{font-size:24px}
+body.stage .viewrow .btn{font-size:17px}
+body.stage .refs p{font-size:16px}
+body.stage .step table.anova{font-size:19px}
+body.stage .rules{font-size:21px}
+body.stage .opt3 button{font-size:22px;padding:10px 16px}
+body.stage .bugpara{font-size:19px}
+body.stage .bn b{font-size:30px}
+body.stage .varlist span{font-size:16px}
+
 @media (max-width:900px){
   main{grid-template-columns:minmax(0,1fr)}
   .stage{position:static}
@@ -242,19 +307,30 @@ body:not(.stage) .fsbtn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* 調節效果站補充 */
-.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ===== 調節效果站補充（v04） ===== */
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.cmp2 .bn.wide{grid-column:1/-1}
 table.anova td.hl{background:#FFFBD0;font-weight:700}
-.pathfig{width:100%;height:auto;display:block}
-.grpseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
-.grpseg button{border:0;background:#fff;padding:3px 12px;cursor:pointer;font-size:.9rem}
+.grpseg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;vertical-align:middle}
+.grpseg button{border:0;background:#fff;padding:2px 12px;cursor:pointer;font-size:.85rem}
 .grpseg button.on{background:var(--blue);color:#fff;font-weight:700}
 .grpseg button.on.nm{background:var(--coral)}
-body.stage .grpseg button{font-size:16px;min-height:34px}
-.simbtn{margin:6px 0}
-#typeTable td:first-child{white-space:nowrap;font-weight:700;color:var(--ink2)}
-body.stage #typeTable{font-size:18px}
-#typeTable td,#typeTable th{vertical-align:top}
+#typeTable td:first-child,#typeTable2 td:first-child{white-space:nowrap;font-weight:700;color:var(--ink2)}
+#typeTable td,#typeTable th,#typeTable2 td,#typeTable2 th{vertical-align:top}
+.xwtab td,.xwtab th{text-align:center}
+#apaWrap .apa-sec[hidden]{display:none}
+#apaWrap:not([hidden]){display:flex;flex-direction:column}
+#apaWrap.parafirst #secPara{order:-2}#apaWrap.parafirst #srcBox{order:-1}
+#apaFig{width:100%;max-width:760px;height:auto;display:block;margin:4px 0}
+body.stage nav.tabs button{font-size:19px;padding:10px 6px 12px}
+body.stage nav.tabs button .n{margin-right:4px}
+body.stage .brand h1{font-size:32px}
+body.stage .brand p{font-size:17px}
+body.stage .grpseg button{font-size:15px;min-height:30px}
+body.stage #typeTable,body.stage #typeTable2{font-size:18px}
+body.stage .cmp2 .bn b{font-size:30px}
+body.stage .simrow .btn{font-size:17px}
+body.stage .seg button{font-size:16px}
 </style>
 </head>
 <body>
@@ -264,15 +340,17 @@ body.stage #typeTable{font-size:18px}
     <h1>Jodus調節效果互動實驗室 <span class="eq">ŷ = b₀ + b₁X + b₂W + b₃XW</span></h1>
     <p>外送平台：同樣晚到 10 分鐘，熟客和新客一樣生氣嗎？</p>
   </div>
-  <nav class="tabs" role="tablist" aria-label="單元步驟">
-    <button role="tab" data-tab="1" aria-selected="true"><span class="n">1</span>先猜一猜</button>
-    <button role="tab" data-tab="2" aria-selected="false"><span class="n">2</span>兩條線</button>
-    <button role="tab" data-tab="3" aria-selected="false"><span class="n">3</span>交互作用項</button>
-    <button role="tab" data-tab="4" aria-selected="false"><span class="n">4</span>連續調節</button>
-    <button role="tab" data-tab="5" aria-selected="false"><span class="n">5</span>中心化</button>
-    <button role="tab" data-tab="6" aria-selected="false"><span class="n">6</span>條件與迷思</button>
-    <button role="tab" data-tab="7" aria-selected="false"><span class="n">7</span>論文怎麼寫</button>
-    <button role="tab" data-tab="8" aria-selected="false"><span class="n">8</span>自我檢測</button>
+  <nav class="tabs" role="tablist" aria-label="單元章節">
+    <button role="tab" data-ch="1" aria-selected="true"><span class="n">1</span>先猜一猜</button>
+    <button role="tab" data-ch="2" aria-selected="false"><span class="n">2</span>兩條線</button>
+    <button role="tab" data-ch="3" aria-selected="false"><span class="n">3</span>交互作用項</button>
+    <button role="tab" data-ch="4" aria-selected="false"><span class="n">4</span>連續調節</button>
+    <button role="tab" data-ch="5" aria-selected="false"><span class="n">5</span>立體看調節</button>
+    <button role="tab" data-ch="6" aria-selected="false"><span class="n">6</span>名目或連續</button>
+    <button role="tab" data-ch="7" aria-selected="false"><span class="n">7</span>中心化</button>
+    <button role="tab" data-ch="8" aria-selected="false"><span class="n">8</span>條件與迷思</button>
+    <button role="tab" data-ch="9" aria-selected="false"><span class="n">9</span>論文怎麼寫</button>
+    <button role="tab" data-ch="10" aria-selected="false"><span class="n">10</span>自我檢測</button>
   </nav>
   <button class="btn fsbtn" id="fsBtn" title="全螢幕（F 鍵）">全螢幕</button>
 </header>
@@ -288,342 +366,489 @@ body.stage #typeTable{font-size:18px}
       </svg>
       <svg id="chart3d" class="chart" viewBox="0 0 680 470" role="img" aria-label="立體圖：地板是外送延遲與每月訂購次數，高度是滿意度" hidden><g id="layer3"></g></svg>
       <div id="apaWrap" hidden>
-        <div class="apa-head"><span class="apa-no">表 1</span><span class="apa-title">每月訂購次數調節外送延遲與顧客滿意度關係的階層迴歸分析</span></div>
-        <div class="apa-scroll"><table class="apa" id="apaTable"></table></div>
-        <p class="apa-note" id="apaNote"></p>
-        <div class="apa-head" style="margin-top:4px"><span class="apa-no">表 2</span><span class="apa-title">不同每月訂購次數下，外送延遲的簡單斜率</span></div>
-        <div class="apa-scroll"><table class="apa" id="apaTable2"></table></div>
-        <p class="apa-note" id="apaNote2"></p>
-        <div class="srcbox" id="srcBox"><b>點表格或段落裡的任何數字</b>，這裡會告訴你它是在哪一頁算出來的。</div>
-        <h3 class="para-h">結果段落範例 <span class="tag blue">隨資料即時改寫</span></h3>
-        <div class="para" id="apaPara"></div>
-      </div>
-    </div>
-    <div class="toolbar">
-      <div class="hint" id="hint2d">
-        <span><kbd>點空白處</kbd> 新增</span>
-        <span class="grpseg" id="addGrp"><button data-g="1" class="on">會員</button><button data-g="0">非會員</button></span>
-        <span><kbd>拖曳</kbd> 移動</span>
-        <span><kbd>點兩下</kbd> 刪除</span>
-        <button class="btn" id="delMode" aria-pressed="false">刪除模式（觸控用）</button>
-      </div>
-      <div class="hint" id="hint2dB" hidden>
-        <span><kbd>點空白處</kbd> 新增（訂購次數取目前滑桿值）</span>
-        <span><kbd>拖曳</kbd> 移動</span>
-        <span><kbd>點兩下</kbd> 刪除</span>
-        <span class="grpseg" id="dimSeg"><button data-d="2" class="on">平面圖</button><button data-d="3">立體圖</button></span>
-      </div>
-      <div class="hint" id="hint3d" hidden>
-        <span><kbd>拖曳空白處</kbd> 旋轉</span>
-        <span style="margin-left:4px">視角：</span>
-        <button class="btn" data-view="obl">斜上方</button>
-        <button class="btn" data-view="front">正面</button>
-        <button class="btn" data-view="side">側面</button>
-        <button class="btn" data-view="top">俯視</button>
-        <span class="grpseg" id="dimSeg3"><button data-d="2">平面圖</button><button data-d="3" class="on">立體圖</button></span>
-      </div>
-      <div class="presets" id="presetA" aria-label="載入資料">
-        <span class="plbl">資料：</span>
-        <button class="btn" data-preset="A:normal">60 筆訂單（會員／非會員）</button>
-        <button class="btn" data-preset="A:parallel">沒有交互作用（平行）</button>
-      </div>
-      <div class="presets" id="presetB" aria-label="載入資料" hidden>
-        <span class="plbl">資料：</span>
-        <button class="btn" data-preset="B:normal">60 筆訂單（每月訂購次數）</button>
-        <button class="btn" data-preset="B:noint">沒有交互作用</button>
+        <div class="apa-sec" id="secT1">
+          <div class="apa-head"><span class="apa-no">表 1</span><span class="apa-title">每月訂購次數調節外送延遲與顧客滿意度關係的階層迴歸分析</span></div>
+          <div class="apa-scroll"><table class="apa" id="apaTable"></table></div>
+          <p class="apa-note" id="apaNote"></p>
+        </div>
+        <div class="apa-sec" id="secT2">
+          <div class="apa-head" style="margin-top:4px"><span class="apa-no">表 2</span><span class="apa-title">不同每月訂購次數下，外送延遲的簡單斜率</span></div>
+          <div class="apa-scroll"><table class="apa" id="apaTable2"></table></div>
+          <p class="apa-note" id="apaNote2"></p>
+        </div>
+        <div class="apa-sec" id="secFig">
+          <div class="apa-head" style="margin-top:4px"><span class="apa-no">圖 1</span><span class="apa-title">每月訂購次數對外送延遲與滿意度關係的調節效果</span></div>
+          <svg id="apaFig" viewBox="0 0 420 250" aria-label="交互作用圖"></svg>
+          <p class="apa-note"><i>註</i>. 三條線為每月訂購次數在 −1<i>SD</i>、平均數、+1<i>SD</i> 時的預測值；橫軸取外送延遲的 ±1<i>SD</i>。</p>
+        </div>
+        <div class="apa-sec" id="secPara">
+          <h3 class="para-h">結果段落範例 <span class="tag blue">隨資料即時改寫</span></h3>
+          <div class="para" id="apaPara"></div>
+        </div>
+        <div class="srcbox" id="srcBox"><b>點表格或段落裡的任何數字</b>，這裡會告訴你它是在哪一章算出來的。</div>
       </div>
     </div>
   </section>
 
-  <section class="side">
+  <section class="side" id="side">
+    <div class="stepbar" id="stepbar">
+      <button class="btn" id="prevStep" aria-label="上一步">◀</button>
+      <div class="dots" id="dots"></div>
+      <span class="slbl" id="stepLbl"></span>
+      <button class="btn primary" id="nextStep">下一步 ▶</button>
+    </div>
 
-    <!-- ---------- 1 ---------- -->
-    <div class="panel on" data-panel="1">
-      <h2>晚到的代價，每個人都一樣嗎？</h2>
-      <p class="lead">外送平台抽出 60 筆訂單，記錄<strong>外送延遲</strong>（比預估時間晚幾分鐘）和顧客給的<strong>滿意度</strong>（0–100 分）。其中一半是<strong class="c-blue">會員</strong>（圓點），一半是<strong class="c-coral">非會員</strong>（方點）。</p>
-      <div class="box try">
-        <h3>先猜一猜</h3>
-        <p>延遲愈久，滿意度愈低。那麼，延遲對兩群人的打擊一樣大嗎？</p>
-        <div class="opt3" id="guessOpts">
-          <button data-g="0">A. 對會員的打擊比較小（線比較平）</button>
-          <button data-g="1">B. 一樣大，兩條線會平行</button>
-          <button data-g="2">C. 對會員的打擊比較大（線比較陡）</button>
-        </div>
-        <p class="feedback" id="guessFb"></p>
+    <!-- 共用控制項 -->
+    <div class="shared" id="sh4" hidden>
+      <div class="box" style="margin:6px 0"><div class="sl-row"><span>每月訂購次數 W</span><input type="range" id="wSl" min="1" max="20" step="1" value="8" aria-label="每月訂購次數"><output id="wOut">8 次</output></div></div>
+    </div>
+    <div class="shared" id="sh5" hidden>
+      <div class="viewrow"><span style="align-self:center">視角：</span><button class="btn" data-view="obl">斜上方</button><button class="btn" data-view="front">正面（沿 W 軸看）</button><button class="btn" data-view="side">側面</button><button class="btn" data-view="top">俯視</button></div>
+    </div>
+
+    <!-- ================= 第 1 章 先猜一猜 ================= -->
+    <div class="step" data-ch="1" data-s="1">
+      <p class="fq">晚到 10 分鐘，<span class="num">會員</span>和非會員的滿意度各掉多少？</p>
+      <div class="cmp2">
+        <div class="bn"><span class="lbl">你猜：會員</span><b class="c-blue" id="g11m"></b><small>紫色虛線</small></div>
+        <div class="bn"><span class="lbl">你猜：非會員</span><b class="c-coral" id="g11n"></b><small>桃紅色虛線</small></div>
       </div>
-      <div id="afterReveal" hidden>
-        <div class="cmp2">
-          <div class="bn"><span class="lbl">會員：延遲每多 1 分鐘</span><b class="c-blue" id="r1m"></b><small>紫色線</small></div>
-          <div class="bn"><span class="lbl">非會員：延遲每多 1 分鐘</span><b class="c-coral" id="r1n"></b><small>桃紅色線</small></div>
-        </div>
-        <h3>這就是「調節」</h3>
-        <p>X（外送延遲）對 Y（滿意度）的影響<strong>大小</strong>，會因為第三個變數 W（是否為會員）而不同。W 就叫做<strong>調節變數</strong>（moderator）。</p>
-        <p>換句話說，問題從「延遲會不會降低滿意度？」變成「<strong>對誰</strong>、<strong>在什麼情況下</strong>，延遲的傷害比較大？」。管理上這很有用：同樣的延遲，補償券應該優先發給哪一群顧客？</p>
-        <div class="box try">
-          <h3>動手試試</h3>
-          <ol>
-            <li>點下方「沒有交互作用（平行）」：兩條線幾乎平行，這時就不需要調節變數。</li>
-            <li>回到 60 筆訂單，把幾個延遲很久的方點（非會員）往上拖，看兩條線怎麼慢慢變平行。</li>
-          </ol>
-        </div>
-      </div>
-      <details class="fold"><summary>資料表（可直接修改數字）</summary>
-        <div class="scroll" style="max-height:260px"><table class="calc datatable" id="dataTableA"></table></div>
+      <div class="box try"><h3>動手試試</h3><p>上下拖曳兩條虛線右端的圓把手，畫出你猜的線，再按「下一步」揭曉。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>外送平台抽出 60 筆訂單，記錄<strong>外送延遲</strong>（比預估時間晚幾分鐘）和顧客給的<strong>滿意度</strong>（0–100 分）。一半是<strong class="c-blue">會員</strong>（圓點），一半是<strong class="c-coral">非會員</strong>（方點）。</p>
+        <p>延遲愈久，滿意度愈低，這大家都猜得到。真正的問題是：延遲對兩群人的打擊一樣大嗎？</p>
       </details>
     </div>
 
-    <!-- ---------- 2 ---------- -->
-    <div class="panel" data-panel="2">
-      <h2>兩條線不平行，就是調節</h2>
-      <p class="lead">把會員和非會員<strong>分開</strong>各做一條簡單迴歸，比較兩條線的斜率。</p>
-      <p class="box wash" style="font-size:.95rem"><span class="tag blue">名目調節變數</span>第 1～3 頁的調節變數「是否為會員」是<strong>名目變數</strong>（類別），只有兩組，所以每一組畫一條線。第 4 頁起換成<strong>連續</strong>的調節變數，處理方式不同，第 4 頁有對照表。</p>
+    <div class="step" data-ch="1" data-s="2">
+      <p class="fq">揭曉：兩群人的線一樣陡嗎？</p>
+      <div class="cmp2">
+        <div class="bn"><span class="lbl">會員：晚 10 分鐘</span><b class="c-blue" id="r12m"></b><small id="r12mg"></small></div>
+        <div class="bn"><span class="lbl">非會員：晚 10 分鐘</span><b class="c-coral" id="r12n"></b><small id="r12ng"></small></div>
+      </div>
+      <p class="keymid">影響大小因人而異，這就是<strong>調節</strong></p>
+      <div class="box try"><h3>動手試試</h3><p>和你的虛線比一比。很多人以為兩群一樣，猜錯很正常。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>X（外送延遲）對 Y（滿意度）的影響<strong>大小</strong>，會因為第三個變數 W（是否為會員）而不同。W 就叫做<strong>調節變數</strong>（moderator）。</p>
+        <p>問題從「延遲會不會降低滿意度？」變成「<strong>對誰</strong>、<strong>在什麼情況下</strong>，延遲的傷害比較大？」。管理上很有用：同樣的延遲，補償券應該優先發給哪一群顧客？</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 2 章 兩條線 ================= -->
+    <div class="step" data-ch="2" data-s="1">
+      <p class="fq">不分組只畫一條線，看到什麼？</p>
+      <p class="keybig" id="k21"></p>
+      <p class="keymid" id="k21b"></p>
+      <div class="box try"><h3>動手試試</h3><p>點兩下刪掉幾個方點（非會員），看灰線往會員那邊偏。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>不分組的線把兩群人<strong>平均</strong>在一起：對會員太陡、對非會員太平。只報告整體的線，就看不到「對誰影響比較大」。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="2" data-s="2">
+      <p class="fq">分組各畫一條線，斜率一樣嗎？</p>
       <div class="cmp2">
         <div class="bn"><span class="lbl">會員的斜率</span><b class="c-blue" id="s2m"></b><small id="s2mi"></small></div>
         <div class="bn"><span class="lbl">非會員的斜率</span><b class="c-coral" id="s2n"></b><small id="s2ni"></small></div>
-        <div class="bn wide"><span class="lbl">斜率差（會員 − 非會員）</span><b class="c-grey" id="s2d"></b><small>差距愈大，調節效果愈強；差是 0 就是兩條線平行</small></div>
+        <div class="bn wide"><span class="lbl">斜率差（會員 − 非會員）</span><b class="c-grey" id="s2d"></b></div>
       </div>
-      <label class="chk"><input type="checkbox" id="showPooled"> 顯示不分組的一條線（灰色虛線）</label>
-      <p id="pooledTxt" style="font-size:.95rem"></p>
-      <h3>平行 vs. 不平行</h3>
-      <div class="cmp2">
-        <div class="box" style="margin:0"><strong>平行</strong>：兩群人的起點可以不同（線的高低），但延遲的傷害一樣大。這叫<strong>主效果</strong>（main effect）。</div>
-        <div class="box" style="margin:0"><strong>不平行</strong>：延遲的傷害大小因人而異。這叫<strong>交互作用</strong>（interaction），也就是調節效果。</div>
-      </div>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>在左下方工具列選「非會員」，然後在右下角延遲很久、滿意度很高的地方新增幾個點，看斜率差縮小。</li>
-          <li>打開「不分組的一條線」：它的斜率介於兩群之間，把差異平均掉了。只報告整體的線，就看不到「對誰影響比較大」。</li>
-        </ol>
-      </div>
-      <p class="lead">兩條線各算各的，雖然直觀，但沒有辦法直接檢定「斜率差是不是 0」。下一頁把兩條線合成一個模型。</p>
+      <div class="box try"><h3>動手試試</h3><p>在右欄底部選「非會員」，到圖的右上角（延遲久、滿意度高）新增幾個點：斜率差會縮小。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p><span class="tag blue">名目調節變數</span>第 1～3 章的調節變數「是否為會員」是<strong>名目變數</strong>，只有兩組，所以每一組畫一條線。第 4 章起換成<strong>連續</strong>的調節變數，第 6 章比較兩者的處理方式。</p>
+        <details class="fold"><summary>資料表（可直接修改數字）</summary>
+          <div class="scroll" style="max-height:260px"><table class="calc datatable" id="dataTableA"></table></div>
+        </details>
+      </details>
     </div>
 
-    <!-- ---------- 3 ---------- -->
-    <div class="panel" data-panel="3">
-      <h2>一個模型，畫出兩條線</h2>
-      <p class="lead">令 W = 1（會員）、0（非會員），再加入相乘項 X × W：</p>
+    <div class="step" data-ch="2" data-s="3">
+      <p class="fq">怎樣才算「沒有調節」？兩條線<span class="num">平行</span></p>
+      <p class="keybig" id="k23"></p>
+      <div class="box try"><h3>動手試試</h3><p>已自動換成平行的資料。按 <button class="btn sm" data-preset="A:normal">60 筆訂單</button> 對照，再按 <button class="btn sm" data-preset="A:parallel">沒有交互作用（平行）</button> 換回來。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <div class="cmp2">
+          <div class="box" style="margin:0"><strong>平行</strong>：兩群人的起點可以不同（線的高低），但延遲的傷害一樣大。這叫<strong>主效果</strong>（main effect）。</div>
+          <div class="box" style="margin:0"><strong>不平行</strong>：延遲的傷害大小因人而異。這叫<strong>交互作用</strong>（interaction），也就是調節效果。</div>
+        </div>
+        <p>兩條線各算各的，沒有辦法直接檢定「斜率差是不是 0」。下一章把兩條線合成一個模型。</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 3 章 交互作用項 ================= -->
+    <div class="step" data-ch="3" data-s="1">
+      <p class="fq">XW 這個新變數，就是延遲 × 會員</p>
       <p style="text-align:center">$$\hat{y}=b_0+b_1X+b_2W+b_3(X\times W)$$</p>
-      <p class="box wash num" id="eq3"></p>
-      <h3>代入 W = 0 和 W = 1</h3>
+      <table class="anova xwtab" id="xwTab"></table>
+      <p class="keymid">非會員（W = 0）的 X × W 一律是 0</p>
+      <div class="box try"><h3>動手試試</h3><p>把亮起來的任一個會員點左右拖，看它的 X × W 跟著變。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>X × W 只有會員才不是 0，所以 b₃ 只會加在會員的斜率上：會員的斜率是 b₁ + b₃，非會員是 b₁。下一步代入看看。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="3" data-s="2">
+      <p class="fq">W 代 0 和 1，剛好得到兩條線</p>
       <table class="anova" id="sub3"></table>
-      <ul style="padding-left:1.3em;margin:4px 0">
-        <li><strong>b₁</strong> 是非會員（W = 0）的斜率。</li>
-        <li><strong>b₂</strong> 是延遲 0 分鐘（準時）時，會員比非會員高多少，不是「會員平均高多少」。</li>
-        <li><strong>b₃</strong> 是兩條線的<strong>斜率差</strong>，也就是調節效果本身。</li>
-      </ul>
-      <h3>係數表</h3>
-      <table class="anova" id="coef3"></table>
-      <p class="num" id="b3Txt"></p>
-      <label class="chk"><input type="checkbox" id="showAdd"> 比較：拿掉交互作用項（強迫兩條線平行，虛線）</label>
-      <p class="box wash num" id="dR2A"></p>
-      <div class="box" style="border-left:5px solid var(--blue)">
-        <p><strong>這就是階層迴歸的第 2 步。</strong>論文常把調節分析寫成兩步：第 1 步只放 X 和 W（主效果），第 2 步再加入 X × W，看 <i>R</i>² 增加多少（Δ<i>R</i>²）以及增加量是否顯著。</p>
-        <p>只加入<strong>一個</strong>交互作用項時，Δ<i>R</i>² 的 <i>F</i> 檢定和 b₃ 的 <i>t</i> 檢定是同一件事（<i>F</i> = <i>t</i>²，<i>p</i> 值相同）。階層迴歸多給了一個效果量 Δ<i>R</i>²；調節變數有 3 類以上、交互作用項不只一個時，則一定要看 Δ<i>R</i>² 的 <i>F</i> 檢定。</p>
-      </div>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>比較上表的 b₃ 和上一頁的「斜率差」：兩者完全相同。</li>
-          <li>載入「沒有交互作用（平行）」：b₃ 接近 0、不顯著，ΔR² 也接近 0。</li>
-          <li>打開「拿掉交互作用項」：虛線被迫平行，殘差變大，R² 下降的部分就是 ΔR²。</li>
-        </ol>
-      </div>
-      <details class="grad">
-        <summary>研究所延伸：b₂ 的陷阱與 3 個以上類別</summary>
-        <p>有交互作用項時，b₂ 只是「X = 0 那一點」的組間差。X = 0 如果超出資料範圍（例如 X 是年齡），b₂ 就沒有實際意義；把 X 中心化後，b₂ 才變成「平均延遲時」的組間差（第 5 頁）。</p>
-        <p>調節變數有 m 個類別時，放 m − 1 個虛擬變數，每個都和 X 相乘；檢定「所有斜率都相同」要用 ΔR² 的 F 檢定，不能只看單一個 t。</p>
+      <p class="keybig" id="k32"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-goto="2-2">第 2 章第 2 步</button> 對照「斜率差」：和 b₃ 一模一樣。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p class="num" id="eq3"></p>
+        <ul style="padding-left:1.3em;margin:4px 0">
+          <li><strong>b₁</strong>：非會員（W = 0）的斜率。</li>
+          <li><strong>b₂</strong>：延遲 0 分鐘（準時）時，會員比非會員高多少，不是「會員平均高多少」。</li>
+          <li><strong>b₃</strong>：兩條線的<strong>斜率差</strong>，也就是調節效果本身。</li>
+        </ul>
+        <table class="anova" id="coef3"></table>
+        <p class="num" id="b3Txt"></p>
+      </details>
+      <details class="grad"><summary>研究所延伸：b₂ 的陷阱與 3 個以上類別</summary>
+        <p>有交互作用項時，b₂ 只是「X = 0 那一點」的組間差。X = 0 如果超出資料範圍，b₂ 就沒有實際意義；把 X 中心化後，b₂ 才變成「平均延遲時」的組間差（第 7 章）。</p>
+        <p>調節變數有 k 個類別時，放 k − 1 個虛擬變數，每個都和 X 相乘；檢定「所有斜率都相同」要用 Δ<i>R</i>² 的 <i>F</i> 檢定，不能只看單一個 <i>t</i>。</p>
       </details>
     </div>
 
-    <!-- ---------- 4 ---------- -->
-    <div class="panel" data-panel="4">
-      <h2>調節變數是連續的：斜率會「滑動」</h2>
-      <p class="lead">把會員與否換成<strong>每月訂購次數</strong>（W，1～20 次）。訂得愈多，愈是熟客。模型一樣是 ŷ = b₀ + b₁X + b₂W + b₃XW，但 W 可以是任何數字。</p>
+    <div class="step" data-ch="3" data-s="3">
+      <p class="fq">加入 XW，<i>R</i>² 多了多少？</p>
+      <p class="keybig" id="k33"></p>
+      <p class="keymid" id="k33b"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-preset="A:parallel">沒有交互作用（平行）</button>：Δ<i>R</i>² 幾乎是 0。看完按 <button class="btn sm" data-preset="A:normal">60 筆訂單</button> 換回來。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>虛線是拿掉交互作用項、強迫兩條線平行的模型；實線是加入 X × W 的模型。實線比虛線更貼近資料，<i>R</i>² 增加的部分就是 Δ<i>R</i>²。</p>
+      </details>
+    </div>
 
-      <div class="box">
-        <div class="sl-row"><span>每月訂購次數</span><input type="range" id="wSl" min="1" max="20" step="1" value="8" aria-label="每月訂購次數"><output id="wOut">8 次</output></div>
-      </div>
-      <p class="box wash num" id="ss4"></p>
+    <div class="step" data-ch="3" data-s="4">
+      <p class="fq">階層迴歸第 2 步：<i>F</i> 改變量 = <i>t</i>²</p>
+      <table class="anova" id="hierA"></table>
+      <p class="keymid" id="k34"></p>
+      <div class="box try"><h3>動手試試</h3><p>拖動任一個點，看 <i>F</i> 和 <i>t</i>² 一起變，永遠相等。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>論文常把調節分析寫成兩步：第 1 步只放 X 和 W（主效果），第 2 步加入 X × W，看 Δ<i>R</i>² 是否顯著。</p>
+        <p>只加入<strong>一個</strong>交互作用項時，Δ<i>R</i>² 的 <i>F</i> 檢定和 b₃ 的 <i>t</i> 檢定是同一件事（<i>p</i> 值相同）；階層迴歸多給了一個效果量 Δ<i>R</i>²。調節變數有 3 類以上、交互作用項不只一個時，則一定要看 Δ<i>R</i>² 的 <i>F</i> 檢定。</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 4 章 連續調節 ================= -->
+    <div class="step" data-ch="4" data-s="1">
+      <p class="fq">W 換成<span class="num">每月訂購次數</span>：斜率跟著滑動</p>
+      <div class="slot" data-for="sh4"></div>
+      <p class="keybig coral" id="k41"></p>
       <p style="text-align:center">$$\text{X 的簡單斜率}=b_1+b_3W$$</p>
-      <p>W 每多 1 次，延遲的斜率就改變 b₃。這條「在某個 W 值下，X 對 Y 的斜率」就叫<strong>簡單斜率</strong>（simple slope）。</p>
-      <h3>挑三個點：−1SD、平均、+1SD</h3>
+      <div class="box try"><h3>動手試試</h3><p>把滑桿從最左拉到最右，看桃紅色虛線慢慢變平。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>把會員與否換成<strong>每月訂購次數</strong>（W，1～20 次），訂得愈多愈是熟客。點的顏色愈深，訂購次數愈多。模型一樣是 ŷ = b₀ + b₁X + b₂W + b₃XW，但 W 可以是任何數字。</p>
+        <p>W 每多 1 次，延遲的斜率就改變 b₃。「在某個 W 值下，X 對 Y 的斜率」叫做<strong>簡單斜率</strong>（simple slope）。</p>
+        <p class="num" id="ss4"></p>
+        <details class="fold"><summary>資料表（可直接修改數字）</summary>
+          <div class="scroll" style="max-height:260px"><table class="calc datatable" id="dataTableB"></table></div>
+        </details>
+      </details>
+    </div>
+
+    <div class="step" data-ch="4" data-s="2">
+      <p class="fq">−1SD、平均、+1SD：三條線怎麼讀？</p>
       <table class="anova" id="ssTable"></table>
-      <p style="font-size:.95rem">左圖三條紫色線由淺到深，就是這三個 W 值的簡單斜率；桃紅色線是你用滑桿選的 W。</p>
-      <h3>名目 vs. 連續：調節變數的兩種處理方式</h3>
-      <table class="anova txt" id="typeTable">
-        <thead><tr><th></th><th>名目調節變數（第 1～3 頁）</th><th>連續調節變數（第 4～5 頁）</th></tr></thead>
-        <tbody>
-          <tr><td>例子</td><td>會員／非會員、性別、地區、通路</td><td>每月訂購次數、年資、量表分數</td></tr>
-          <tr><td>放進模型前</td><td>轉成<strong>虛擬變數</strong>（0／1）；k 類放 k − 1 個，沒放的那一類是參照組；通常<strong>不中心化</strong></td><td>直接使用，建議先<strong>平均數中心化</strong>（第 5 頁）</td></tr>
-          <tr><td>交互作用項</td><td>X × 每個虛擬變數，共 k − 1 個</td><td>X × W，1 個</td></tr>
-          <tr><td>b₁ 的意義</td><td>參照組（D = 0）的斜率</td><td>W = 0（中心化後為 W 平均數）時的斜率</td></tr>
-          <tr><td>b₃ 的意義</td><td>該組和參照組的<strong>斜率差</strong></td><td>W 每多 1 單位，斜率<strong>改變多少</strong></td></tr>
-          <tr><td>檢定調節效果</td><td>2 類：b₃ 的 <i>t</i>；3 類以上：Δ<i>R</i>² 的 <i>F</i>（所有斜率都相同嗎？）</td><td>b₃ 的 <i>t</i>（等於 Δ<i>R</i>² 的 <i>F</i>）</td></tr>
-          <tr><td>顯著後怎麼說明</td><td>算出<strong>每一組</strong>的斜率，逐組說明</td><td>挑點（−1SD、平均、+1SD）的簡單斜率，或 Johnson–Neyman 區間</td></tr>
-          <tr><td>交互作用圖</td><td>每一組一條線</td><td>挑三個 W 值，各畫一條線</td></tr>
-          <tr><td>常見錯誤</td><td>把類別直接編成 1、2、3 當連續變數放進去</td><td>用中位數把 W 切成「高、低」兩組，再當名目變數分析：丟失資訊、降低檢定力（MacCallum et al., 2002）</td></tr>
-        </tbody>
-      </table>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>把滑桿從 1 拉到 20，看桃紅色線從很陡慢慢變平。找找看大約從幾次開始，斜率不再顯著。</li>
-          <li>按工具列的「立體圖」，旋轉看看：有交互作用時，平面是<strong>扭曲</strong>的，不同 W 位置的斜率不一樣。</li>
-          <li>載入「沒有交互作用」：三條線平行，立體圖變回平整的平面。</li>
-        </ol>
-      </div>
-      <details class="grad" id="jnGrad">
-        <summary>研究所延伸：Johnson–Neyman 顯著區間</summary>
-        <p>挑 −1SD、+1SD 是約定俗成，不一定有理論意義。Johnson–Neyman 法改成算出<strong>所有</strong> W 值的簡單斜率和信賴區間，找出斜率由顯著轉為不顯著的分界點（Bauer &amp; Curran, 2005）。也有研究建議搭配立體的迴歸平面來呈現交互作用（Finsaas &amp; Goldstein, 2021）。</p>
-        <svg class="mini" id="jnPlot" viewBox="0 0 420 230" aria-label="簡單斜率與信賴區間隨 W 變化"></svg>
-        <p class="num" id="jnTxt"></p>
+      <p class="keymid">訂購次數愈多（顏色愈深），線愈平</p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-preset="B:noint">沒有交互作用</button>：三條線變平行。看完按 <button class="btn sm" data-preset="B:normal">60 筆訂單</button> 換回來。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>W 是連續變數，不可能每個值都畫一條線，所以慣例挑三個點：平均數減 1 個標準差（−1SD）、平均數、平均數加 1 個標準差（+1SD），各畫一條簡單斜率（Aiken &amp; West, 1991）。這三個點是約定俗成，不一定有理論意義，第 4 步會介紹另一種做法。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="4" data-s="3">
+      <p class="fq">這個 W 下，延遲的斜率顯著嗎？</p>
+      <div class="slot" data-for="sh4"></div>
+      <p class="keybig coral" id="k43"></p>
+      <p class="keymid" id="k43b"></p>
+      <div class="box try"><h3>動手試試</h3><p>把滑桿慢慢往右拉，找找看從幾次開始 <i>p</i> 超過 .05。</p></div>
+      <details class="grad"><summary>研究所延伸：簡單斜率的標準誤</summary>
+        <p>簡單斜率 b₁ + b₃W 是兩個係數的組合，標準誤要用它們的變異數與共變數計算：</p>
         <p style="text-align:center">$$SE(b_1+b_3W)=\sqrt{\operatorname{Var}(b_1)+W^2\operatorname{Var}(b_3)+2W\operatorname{Cov}(b_1,b_3)}$$</p>
-      </details>
-      <details class="fold"><summary>資料表（可直接修改數字）</summary>
-        <div class="scroll" style="max-height:260px"><table class="calc datatable" id="dataTableB"></table></div>
+        <p>W 離資料中心愈遠，標準誤愈大，所以在 W 很大或很小時，斜率比較不容易顯著。</p>
       </details>
     </div>
 
-    <!-- ---------- 5 ---------- -->
-    <div class="panel" data-panel="5">
-      <h2>中心化：換個原點看係數</h2>
-      <p class="lead">把 X 和 W 都減去平均數再相乘，叫做<strong>平均數中心化</strong>（mean centering）。它不會改變模型的預測，只會改變「X = 0、W = 0」指的是哪裡。</p>
-      <table class="anova" id="cenTable"></table>
-      <p style="font-size:.95rem">黃底：中心化前後完全相同的數字。</p>
-      <h3>b₁ 的意義換了</h3>
-      <p id="cenTxt"></p>
-      <p>左圖灰色虛線是「W = 0」時的斜率，也就是<strong>未中心化</strong>的 b₁；紫色實線是「W = 平均數」時的斜率，也就是<strong>中心化後</strong>的 b₁。資料裡沒有人每月訂 0 次，所以灰線是在資料範圍外推出來的。</p>
-      <h3>VIF 為什麼下降？</h3>
-      <p>X、W 都是正數時，X × W 會和 X、W 高度相關，VIF 很高。中心化後相關變小，VIF 下降。但 b₃ 的 t 值和 <i>p</i> 值<strong>完全不變</strong>，所以中心化是為了<strong>好解讀</strong>，不是為了「解決共線性」（Aiken &amp; West, 1991）。</p>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>對照表格：b₃、它的 <i>t</i> 和 <i>R</i>² 前後一樣，b₁、b₂ 和 VIF 不一樣。</li>
-          <li>回第 4 頁把滑桿拉到平均數（約 8 次），簡單斜率剛好等於中心化後的 b₁。</li>
-        </ol>
-      </div>
+    <div class="step" data-ch="4" data-s="4">
+      <p class="fq">從幾次開始，延遲的影響<span class="num">不再顯著</span>？</p>
+      <p class="keybig" id="k44"></p>
+      <div class="slot" data-for="sh4"></div>
+      <div class="box try"><h3>動手試試</h3><p>拉滑桿，看桃紅色直線在哪裡離開淡紫色區域。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>左圖叫做<strong>條件效果圖</strong>：橫軸是 W，紫線是每個 W 下的簡單斜率，淡紫色帶子是它的 95% 信賴區間。帶子整個在 0 的下方（底色淡紫）時斜率顯著；帶子碰到 0 的地方，就是 Johnson–Neyman 分界點（Bauer &amp; Curran, 2005）。</p>
+        <p>只挑 −1SD、+1SD 兩點檢定，可能誤導讀者；建議改用這種圖，同時呈現所有 W 的斜率與不確定性（Finsaas &amp; Goldstein, 2021）。</p>
+        <p class="num" id="jnTxt"></p>
+      </details>
+      <details class="grad"><summary>研究所延伸：分界點怎麼算</summary>
+        <p>令簡單斜率的 <i>t</i> 剛好等於臨界值 <i>t</i><sub>.975</sub>，整理後是 W 的一元二次方程式：</p>
+        <p style="text-align:center">$$\big[b_3^2-t^2\operatorname{Var}(b_3)\big]W^2+2\big[b_1b_3-t^2\operatorname{Cov}(b_1,b_3)\big]W+\big[b_1^2-t^2\operatorname{Var}(b_1)\big]=0$$</p>
+        <p>兩個根就是分界點；只有落在資料範圍內的根才有解釋價值。</p>
+      </details>
     </div>
 
-    <!-- ---------- 6 ---------- -->
-    <div class="panel" data-panel="6">
-      <h2>交互作用很難抓：檢定力與迷思</h2>
-      <p class="lead">左圖依設定的「真實效果」重複抽樣，比較不同樣本數下，<strong>主效果</strong>和<strong>交互作用</strong>被檢定出來（<i>p</i> &lt; .05）的比例，也就是檢定力。</p>
-      <p style="margin:6px 0">交互作用的真實大小：<span class="seg" id="effSeg"><button data-b="0.09" class="on">同第 4 頁（b₃ = 0.09）</button><button data-b="0.03">較小（b₃ = 0.03）</button></span></p>
-      <p class="simbtn"><button class="btn primary" id="simBtn">▶ 每種樣本數模擬 400 次</button></p>
-      <p class="num" id="simTxt"></p>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>先用「同第 4 頁」模擬：n = 60 時交互作用大多抓得到，但檢定力仍比主效果低。</li>
-          <li>切換到「較小（b₃ = 0.03）」再模擬：這比較接近許多實證研究的情況，連 n = 240 都不容易抓到。</li>
-          <li>多按幾次「再模擬一次」：每次結果會有一點差異，這就是抽樣變異。</li>
-        </ol>
-      </div>
-      <div class="box wash"><p>同一筆資料裡，交互作用的效果通常比主效果小，估計也比較不穩定。有模擬研究發現，樣本數在 100 以下時，有 11%～45% 的交互作用估計值<strong>正負號是錯的</strong>（Castillo et al., 2026）。規劃研究時，最好先為交互作用做檢定力分析（Baranger et al., 2023）。</p></div>
-      <h3>調節 vs. 中介</h3>
-      <svg class="mini" id="pathFig" viewBox="0 0 420 200" aria-label="調節與中介的路徑圖"></svg>
-      <table class="anova txt">
-        <thead><tr><th></th><th>調節（moderation）</th><th>中介（mediation）</th></tr></thead>
+    <!-- ================= 第 5 章 立體看調節 ================= -->
+    <div class="step" data-ch="5" data-s="1">
+      <p class="fq">沒有交互作用項時，預測面是<span class="num">平的</span></p>
+      <div class="slot" data-for="sh5"></div>
+      <p class="keymid" id="k51"></p>
+      <div class="box try"><h3>動手試試</h3><p>拖曳空白處旋轉，從各個角度看：延遲方向的網格線全部平行。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>地板是外送延遲（X）和每月訂購次數（W），高度是滿意度。只有主效果的模型 ŷ = b₀ + b₁X + b₂W 是一塊平板：不管 W 是多少，延遲方向的坡度都一樣。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="5" data-s="2">
+      <p class="fq">加入 XW，平面<span class="num">扭曲</span>了</p>
+      <div class="slot" data-for="sh5"></div>
+      <p class="keymid" id="k52"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" id="morphBtn">▶ 重播：扭起來</button>，再按「側面」從旁邊看。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>加入 X × W 後，延遲方向的坡度會隨 W 改變：靠近 W 少的那一邊比較陡，W 多的那一邊比較平，整塊平面像被扭了一下。也有研究建議用這種立體的迴歸面呈現交互作用（Finsaas &amp; Goldstein, 2021）。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="5" data-s="3">
+      <p class="fq">沿 W 軸看：每一片都是一條<span class="num">簡單斜率</span></p>
+      <div class="slot" data-for="sh5"></div>
+      <div class="slot" data-for="sh4"></div>
+      <p class="keymid">疊起來，就是第 4 章那把「扇子」</p>
+      <div class="box try"><h3>動手試試</h3><p>先按「斜上方」，再按「正面（沿 W 軸看）」，看切片疊成扇形。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>在某個 W 值把平面切一刀，切口就是一條直線，它的斜率就是那個 W 的簡單斜率。從正面（沿 W 軸）看過去，所有切口疊在一起，就是第 4 章第 2 步的平面圖。</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 6 章 名目或連續 ================= -->
+    <div class="step" data-ch="6" data-s="1">
+      <p class="fq">W 是名目還是連續，處理方式哪裡不同？</p>
+      <table class="anova txt" id="typeTable">
+        <thead><tr><th></th><th>名目（會員）</th><th>連續（訂購次數）</th></tr></thead>
         <tbody>
-          <tr><td>問的問題</td><td><strong>對誰、何時</strong>效果比較強？</td><td>效果<strong>透過什麼</strong>傳遞？</td></tr>
-          <tr><td>第三個變數</td><td>W 改變 X→Y 的強度</td><td>M 是 X 造成的結果，再影響 Y</td></tr>
-          <tr><td>檢定的東西</td><td>交互作用項 b₃</td><td>間接效果 a × b</td></tr>
+          <tr><td>放進模型前</td><td>轉成虛擬變數（k − 1 個）</td><td>建議平均數中心化</td></tr>
+          <tr><td>交互作用項</td><td>k − 1 個</td><td>1 個</td></tr>
+          <tr><td>b₃ 的意義</td><td>和參照組的斜率差</td><td>W 多 1，斜率改變多少</td></tr>
+          <tr><td>顯著後說明</td><td>每一組的斜率</td><td>簡單斜率或分界點</td></tr>
         </tbody>
       </table>
-      <h3>常見迷思</h3>
-      <ul style="padding-left:1.3em;margin:4px 0">
-        <li><strong>「交互作用顯著了，主效果就不用看」</strong>：主效果（b₁）變成「W = 0 時的斜率」，要搭配中心化或簡單斜率解讀，不能直接當成「平均效果」。</li>
-        <li><strong>「某一組不顯著、另一組顯著，所以有調節」</strong>：兩組的 <i>p</i> 一個 &lt; .05、一個 &gt; .05，不等於兩組斜率有差異，一定要檢定 b₃。</li>
-        <li><strong>「連續的調節變數先切成高低兩組比較簡單」</strong>：用中位數切組會丟掉資訊、降低檢定力，也可能產生誤導的結果（MacCallum et al., 2002）。保留連續變數，用簡單斜率或 Johnson–Neyman 說明。</li>
-        <li><strong>「線性模型一定可信」</strong>：真實關係若是曲線，交互作用項可能抓到假的效果（Simonsohn, 2024）。先畫散布圖，看看是不是直線。</li>
-      </ul>
-      <h3>參考文獻</h3>
-      <div class="refs">
-        <p>Baranger, D. A. A., Finsaas, M. C., Goldstein, B. L., Vize, C. E., Lynam, D. R., &amp; Olino, T. M. (2023). Tutorial: Power analyses for interaction effects in cross-sectional regressions. <i>Advances in Methods and Practices in Psychological Science, 6</i>(3), 1–13. https://doi.org/10.1177/25152459231187531</p>
-        <p>MacCallum, R. C., Zhang, S., Preacher, K. J., &amp; Rucker, D. D. (2002). On the practice of dichotomization of quantitative variables. <i>Psychological Methods, 7</i>(1), 19–40. https://doi.org/10.1037/1082-989X.7.1.19</p>
-        <p>Castillo, A., Miller, J. D., Vize, C., Baranger, D. A. A., &amp; Lynam, D. R. (2026). When do interaction/moderation effects stabilize in linear regression? <i>Advances in Methods and Practices in Psychological Science, 9</i>(1), 1–14. https://doi.org/10.1177/25152459251407860</p>
-        <p>Simonsohn, U. (2024). Interacting with curves: How to validly test and probe interactions in the real (nonlinear) world. <i>Advances in Methods and Practices in Psychological Science, 7</i>(1), 1–22. https://doi.org/10.1177/25152459231207787</p>
-      </div>
+      <div class="box try"><h3>動手試試</h3><p>想想看：調節變數是「地區」（北、中、南），要放幾個交互作用項？答案在「看說明」。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>地區有 3 類，放 2 個虛擬變數（例如以「北」為參照組），各和 X 相乘，共 <strong>2 個</strong>交互作用項；檢定調節效果要看這 2 項一起加入時的 Δ<i>R</i>² 的 <i>F</i> 檢定。</p>
+        <table class="anova txt" id="typeTable2">
+          <thead><tr><th></th><th>名目調節變數</th><th>連續調節變數</th></tr></thead>
+          <tbody>
+            <tr><td>例子</td><td>會員／非會員、性別、地區、通路</td><td>每月訂購次數、年資、量表分數</td></tr>
+            <tr><td>放進模型前</td><td>轉成<strong>虛擬變數</strong>（0／1）；k 類放 k − 1 個，沒放的那一類是參照組；通常<strong>不中心化</strong></td><td>直接使用，建議先<strong>平均數中心化</strong>（第 7 章）</td></tr>
+            <tr><td>b₁ 的意義</td><td>參照組（D = 0）的斜率</td><td>W = 0（中心化後為 W 平均數）時的斜率</td></tr>
+            <tr><td>檢定調節效果</td><td>2 類：b₃ 的 <i>t</i>；3 類以上：Δ<i>R</i>² 的 <i>F</i></td><td>b₃ 的 <i>t</i>（等於 Δ<i>R</i>² 的 <i>F</i>）</td></tr>
+            <tr><td>交互作用圖</td><td>每一組一條線</td><td>挑三個 W 值，各畫一條線</td></tr>
+            <tr><td>常見錯誤</td><td>把類別直接編成 1、2、3 當連續變數</td><td>用中位數切成高低兩組（下一步）</td></tr>
+          </tbody>
+        </table>
+      </details>
     </div>
 
-    <!-- ---------- 7 ---------- -->
-    <div class="panel" data-panel="7">
-      <h2>論文怎麼寫：報告調節效果</h2>
-      <p class="lead">左邊是 APA 第七版格式的兩階段階層迴歸表（自變項已中心化）、簡單斜率表和結果段落，數字隨第 4 頁的資料即時更新。</p>
+    <div class="step" data-ch="6" data-s="2">
+      <p class="fq">用中位數把 W 切成兩組，會<span class="num">損失</span>什麼？</p>
+      <div class="cmp2">
+        <div class="bn"><span class="lbl">保留連續</span><b class="c-blue" id="k62c"></b><small id="k62cs"></small></div>
+        <div class="bn"><span class="lbl">中位數切組</span><b class="c-coral" id="k62s"></b><small id="k62ss"></small></div>
+      </div>
+      <p class="keymid" id="k62sim"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" id="splitBtn">看連續版</button> 來回切換，對照兩張圖。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p id="k62txt"></p>
+        <p>切組把「訂 9 次」和「訂 20 次」當成同一種人，丟掉了組內差異，平均而言會降低檢定力，也可能產生誤導的結果（MacCallum et al., 2002）。保留連續變數，用簡單斜率或分界點說明即可。</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 7 章 中心化 ================= -->
+    <div class="step" data-ch="7" data-s="1">
+      <p class="fq">沒中心化時，b₁ 是「每月訂 <span class="num">0</span> 次」的斜率</p>
+      <p class="keybig" id="k71"></p>
+      <p class="keymid" id="k71b"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-goto="4-1">第 4 章第 1 步</button>，把滑桿拉到最左邊：斜率已經很陡，0 次會更陡。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>模型 ŷ = b₀ + b₁X + b₂W + b₃XW 中，b₁ 是「W = 0 時」X 的斜率。資料裡沒有人每月訂 0 次，所以灰色虛線是在資料範圍外推出來的，沒有實際意義。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="7" data-s="2">
+      <p class="fq">中心化後，b₁ 變成「<span class="num">平均</span>訂購次數」的斜率</p>
+      <p class="keybig" id="k72"></p>
+      <p class="keymid" id="k72b"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-goto="4-1">第 4 章第 1 步</button>，把滑桿拉到平均數附近：簡單斜率很接近中心化後的 b₁。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>把 X 和 W 都減去平均數再相乘，叫做<strong>平均數中心化</strong>（mean centering）。它不會改變模型的預測，只會改變「X = 0、W = 0」指的是哪裡。</p>
+        <p id="cenTxt"></p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="7" data-s="3">
+      <p class="fq">哪些數字沒變？b₃、它的 <i>t</i> 和 <i>R</i>²</p>
+      <table class="anova" id="cenTable"></table>
+      <div class="box try"><h3>動手試試</h3><p>比較黃底和白底：黃底前後一樣，VIF 卻大幅下降。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>X、W 都是正數時，X × W 會和 X、W 高度相關，VIF 很高。中心化後相關變小，VIF 下降；但 b₃ 的 <i>t</i> 值和 <i>p</i> 值<strong>完全不變</strong>。所以中心化是為了<strong>好解讀</strong>，不是為了「解決共線性」（Aiken &amp; West, 1991）。</p>
+      </details>
+    </div>
+
+    <!-- ================= 第 8 章 條件與迷思 ================= -->
+    <div class="step" data-ch="8" data-s="1">
+      <p class="fq">為什麼交互作用需要<span class="num">更大</span>的樣本？</p>
+      <p style="margin:6px 0">交互作用的真實大小：<span class="seg" id="effSeg"><button data-b="0.09" class="on">同第 4 章（b₃ = 0.09）</button><button data-b="0.03">較小（b₃ = 0.03）</button></span></p>
+      <p class="simrow"><button class="btn primary" id="simBtn">▶ 再模擬一次（換一批樣本）</button></p>
+      <p class="keymid" id="simTxt"></p>
+      <div class="box try"><h3>動手試試</h3><p>切換到「較小（b₃ = 0.03）」：連 n = 240 都不容易抓到。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>左圖依設定的「真實效果」重複抽樣 400 次，比較不同樣本數下，主效果和交互作用被檢定出來（<i>p</i> &lt; .05）的比例，也就是檢定力。</p>
+        <p>同一筆資料裡，交互作用的效果通常比主效果小，估計也比較不穩定。有模擬研究發現，樣本數在 100 以下時，有 11%～45% 的交互作用估計值<strong>正負號是錯的</strong>（Castillo et al., 2026）。規劃研究時，最好先為交互作用做檢定力分析（Baranger et al., 2023）。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="8" data-s="2">
+      <p class="fq">調節和中介差在哪？</p>
+      <table class="anova txt">
+        <thead><tr><th></th><th>調節</th><th>中介</th></tr></thead>
+        <tbody>
+          <tr><td>問的問題</td><td><strong>對誰、何時</strong>比較強？</td><td><strong>透過什麼</strong>傳遞？</td></tr>
+          <tr><td>第三個變數</td><td>W 改變 X→Y 的強度</td><td>M 是 X 的結果，再影響 Y</td></tr>
+          <tr><td>檢定</td><td>交互作用項 b₃</td><td>間接效果 a × b</td></tr>
+        </tbody>
+      </table>
+      <div class="box try"><h3>動手試試</h3><p>想想看：「等待時的焦慮感」適合當調節還是中介？答案在「看說明」。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>延遲讓顧客焦慮，焦慮再降低滿意度：焦慮是延遲<strong>造成的結果</strong>，位在中間，所以是<strong>中介</strong>。會員身分、訂購次數不是延遲造成的，而是改變延遲影響的強弱，所以是<strong>調節</strong>。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="8" data-s="3">
+      <p class="fq">一組顯著、另一組不顯著，就代表有調節嗎？</p>
+      <p class="keymid" id="k83"></p>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" id="trapBtn">陷阱資料</button>：一條顯著、一條不顯著，但兩者的差不顯著。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>「顯著」和「不顯著」之間的差異，本身不一定顯著。一條斜率 <i>p</i> = .002、另一條 <i>p</i> = .20，兩條斜率的差仍可能只是抽樣誤差。判斷調節要看最下面那一列：兩條斜率的<strong>差</strong>（也就是 b₃ 的檢定）。</p>
+        <p>左圖每一列是一個估計值與它的 95% 信賴區間；區間跨過 0（桃紅色線）就是不顯著。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="8" data-s="4">
+      <p class="fq">曲線關係會不會造成<span class="num">假的</span>交互作用？</p>
+      <div class="cmp2">
+        <div class="bn"><span class="lbl">只用直線模型</span><b class="c-coral" id="k84a"></b><small id="k84as"></small></div>
+        <div class="bn"><span class="lbl">加入 X²（允許彎曲）</span><b class="c-blue" id="k84b"></b><small id="k84bs"></small></div>
+      </div>
+      <div class="box try"><h3>動手試試</h3><p>看灰色虛線（真正的關係）：延遲很久時，滿意度「掉到底」變平了。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>這組示範資料<strong>沒有</strong>調節效果：滿意度只和延遲有關，而且是一條往下彎、最後變平的曲線。但熟客的訂單剛好比較常延遲很久（<i>r</i> = <span id="k84r"></span>），於是直線模型把「曲線變平」誤認成「熟客比較寬容」。</p>
+        <p>真實關係若不是直線，而 X 和 W 又有相關，交互作用項可能抓到假的效果。先畫散布圖看看是不是直線，必要時加入 X² 或用彈性較高的方法檢查（Simonsohn, 2024）。</p>
+      </details>
+      <details class="grad"><summary>參考文獻（本章）</summary>
+        <div class="refs">
+          <p>Baranger, D. A. A., Finsaas, M. C., Goldstein, B. L., Vize, C. E., Lynam, D. R., &amp; Olino, T. M. (2023). Tutorial: Power analyses for interaction effects in cross-sectional regressions. <i>Advances in Methods and Practices in Psychological Science, 6</i>(3), 1–13. https://doi.org/10.1177/25152459231187531</p>
+          <p>Castillo, A., Miller, J. D., Vize, C., Baranger, D. A. A., &amp; Lynam, D. R. (2026). When do interaction/moderation effects stabilize in linear regression? <i>Advances in Methods and Practices in Psychological Science, 9</i>(1), 1–14. https://doi.org/10.1177/25152459251407860</p>
+          <p>MacCallum, R. C., Zhang, S., Preacher, K. J., &amp; Rucker, D. D. (2002). On the practice of dichotomization of quantitative variables. <i>Psychological Methods, 7</i>(1), 19–40. https://doi.org/10.1037/1082-989X.7.1.19</p>
+          <p>Simonsohn, U. (2024). Interacting with curves: How to validly test and probe interactions in the real (nonlinear) world. <i>Advances in Methods and Practices in Psychological Science, 7</i>(1), 1–22. https://doi.org/10.1177/25152459231207787</p>
+        </div>
+      </details>
+    </div>
+
+    <!-- ================= 第 9 章 論文怎麼寫 ================= -->
+    <div class="step" data-ch="9" data-s="1">
+      <p class="fq">這段結果哪裡寫錯了？</p>
       <div class="box try">
-        <h3>先猜一猜：這段話哪裡寫錯了？</h3>
-        <p style="font-size:.92rem;color:var(--ink2)">以 60 筆訂單的資料為例，下面這段有 <b>4 句</b>寫錯。點你覺得有問題的句子。</p>
+        <h3>動手試試</h3>
+        <p>下面這段有 <b>4 句</b>寫錯，點你覺得有問題的句子（左邊的表可以對照）。</p>
         <p class="bugpara" id="bugPara"></p>
         <p class="feedback" id="bugFb"></p>
         <div id="bugExp"></div>
-        <p><button class="btn" id="bugReset">重新找一次</button> <button class="btn" id="bugShow">直接看答案</button></p>
+        <p><button class="btn sm" id="bugReset">重新找一次</button> <button class="btn sm" id="bugShow">直接看答案</button></p>
       </div>
-      <h3>交互作用圖</h3>
-      <svg class="mini" id="apaFig" viewBox="0 0 420 270" aria-label="交互作用圖"></svg>
-      <p style="font-size:.92rem"><b>圖 1</b>　<i>每月訂購次數對外送延遲與滿意度關係的調節效果</i>。線為 −1SD、平均、+1SD 三個訂購次數下的預測值。</p>
-      <h3>要報告哪些東西？</h3>
+    </div>
+
+    <div class="step" data-ch="9" data-s="2">
+      <p class="fq">兩階段階層迴歸表怎麼排？</p>
       <ol class="rules">
-        <li>分析方法：階層迴歸的每一步放了哪些變數；是否中心化，以及交互作用項怎麼建立。</li>
-        <li>交互作用項的 <i>B</i>、<i>SE</i>、<i>t</i>、<i>p</i>、95% CI，以及加入它之後的 Δ<i>R</i>²。</li>
-        <li>交互作用顯著時，用簡單斜率（或 Johnson–Neyman 區間）說明<strong>方向</strong>：W 高時比較強，還是比較弱。</li>
-        <li>一張交互作用圖，縱軸寫清楚依變項與單位。</li>
+        <li>每一欄是一個模型：第 1 步主效果，第 2 步加 X × W</li>
+        <li>最下方列出 <i>R</i>²、Δ<i>R</i>²、<i>F</i> 改變量</li>
+        <li>註記：<i>n</i>、依變項、是否中心化</li>
       </ol>
-      <h3>常見錯誤對照</h3>
-      <table class="anova txt">
-        <thead><tr><th>✗ 容易寫錯</th><th>✓ 建議寫法</th></tr></thead>
-        <tbody>
-          <tr><td>訂購次數「導致」延遲的影響變小</td><td>訂購次數<strong>調節</strong>了延遲與滿意度的關係；橫斷面資料不寫因果</td></tr>
-          <tr><td>只寫「交互作用顯著」</td><td>加上簡單斜率，說明熟客的斜率比較平</td></tr>
-          <tr><td>熟客 <i>p</i> = .07、新客 <i>p</i> &lt; .001，所以有調節</td><td>調節要看 b₃ 的檢定，而不是比較兩個 <i>p</i></td></tr>
-          <tr><td>主效果 <i>B</i> = −0.66，表示延遲平均降低 0.66 分</td><td>中心化後，−0.66 是<strong>平均訂購次數</strong>的顧客的斜率</td></tr>
-        </tbody>
-      </table>
-      <div class="box try">
-        <h3>動手試試</h3>
-        <ol>
-          <li>點左下方「沒有交互作用」：段落自動改寫成「調節效果未達顯著」，表 2 的三個斜率幾乎一樣。</li>
-          <li>點表 2 的任一個數字，看它是第幾頁算出來的。</li>
-        </ol>
-      </div>
-      <details class="grad">
-        <summary>研究所延伸：有控制變數時，三步驟怎麼排</summary>
+      <div class="box try"><h3>動手試試</h3><p>點左邊表格裡任一個數字，看它是在哪一章算出來的。</p></div>
+      <details class="grad"><summary>研究所延伸：有控制變數時，三步驟怎麼排</summary>
         <table class="anova txt">
           <thead><tr><th>步驟</th><th>放入的變數</th><th>回答的問題</th></tr></thead>
           <tbody>
             <tr><td>第 1 步</td><td>控制變數（例如訂單金額、顧客年齡）</td><td>控制變數解釋了多少？</td></tr>
-            <tr><td>第 2 步</td><td>X、W（中心化）</td><td>控制之後，主效果多解釋了多少（Δ<i>R</i>²）？</td></tr>
-            <tr><td>第 3 步</td><td>X × W</td><td>交互作用再多解釋多少（Δ<i>R</i>²）？是否顯著？</td></tr>
+            <tr><td>第 2 步</td><td>X、W（中心化）</td><td>控制之後，主效果多解釋多少？</td></tr>
+            <tr><td>第 3 步</td><td>X × W</td><td>交互作用再多解釋多少？是否顯著？</td></tr>
           </tbody>
         </table>
-        <p>表格每一欄是一個模型，最下方列出各步的 <i>R</i>²、Δ<i>R</i>²、<i>F</i> 改變量和 <i>p</i>。名目的控制變數同樣要先轉成虛擬變數。調節變數是 3 類以上的名目變數時，第 3 步會一次放入 k − 1 個交互作用項，判斷調節效果要看這一步的 Δ<i>R</i>² 檢定。</p>
+        <p>名目的控制變數同樣要先轉成虛擬變數。調節變數是 3 類以上的名目變數時，第 3 步一次放入 k − 1 個交互作用項，判斷調節效果要看這一步的 Δ<i>R</i>² 檢定。</p>
       </details>
-      <details class="grad">
-        <summary>研究所延伸：英文寫法</summary>
+    </div>
+
+    <div class="step" data-ch="9" data-s="3">
+      <p class="fq">簡單斜率表，搭配一張交互作用圖</p>
+      <ol class="rules">
+        <li>表 2：三個 W 值的斜率、<i>SE</i>、<i>t</i>、<i>p</i>、95% CI</li>
+        <li>圖 1：縱軸寫清楚依變項與單位</li>
+      </ol>
+      <div class="box try"><h3>動手試試</h3><p>按 <button class="btn sm" data-preset="B:noint">沒有交互作用</button>：圖的三條線變平行。看完按 <button class="btn sm" data-preset="B:normal">60 筆訂單</button> 換回來。</p></div>
+      <details class="more"><summary>看說明</summary>
+        <p>交互作用顯著時，用簡單斜率（或 Johnson–Neyman 分界點）說明<strong>方向</strong>：W 高時比較強，還是比較弱。黑白印刷時，三條線用實線、虛線、點線區分。</p>
+      </details>
+    </div>
+
+    <div class="step" data-ch="9" data-s="4">
+      <p class="fq">結果段落怎麼寫？</p>
+      <ol class="rules">
+        <li>方法：每一步放哪些變數、是否中心化</li>
+        <li>b₃ 的 <i>B</i>、<i>SE</i>、95% CI 與 Δ<i>R</i>²</li>
+        <li>簡單斜率說明方向，不寫「導致」</li>
+      </ol>
+      <div class="box try"><h3>動手試試</h3><p>點段落裡的數字，按「前往」回到算出它的那一步。</p></div>
+      <details class="more"><summary>看說明：常見錯誤對照</summary>
+        <table class="anova txt">
+          <thead><tr><th>✗ 容易寫錯</th><th>✓ 建議寫法</th></tr></thead>
+          <tbody>
+            <tr><td>訂購次數「導致」延遲的影響變小</td><td>訂購次數<strong>調節</strong>了延遲與滿意度的關係；橫斷面資料不寫因果</td></tr>
+            <tr><td>只寫「交互作用顯著」</td><td>加上簡單斜率，說明熟客的斜率比較平</td></tr>
+            <tr><td>熟客 <i>p</i> = .07、新客 <i>p</i> &lt; .001，所以有調節</td><td>調節要看 b₃ 的檢定，而不是比較兩個 <i>p</i></td></tr>
+            <tr><td>主效果 <i>B</i> = −0.66，表示延遲平均降低 0.66 分</td><td>中心化後，−0.66 是<strong>平均訂購次數</strong>的顧客的斜率</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <details class="grad"><summary>研究所延伸：英文寫法</summary>
         <p class="para en" id="apaParaEn"></p>
         <p>很多研究用 PROCESS（Model 1）跑調節效果，結果和這裡的迴歸完全相同；它多提供了 Johnson–Neyman 區間與拔靴法信賴區間（Hayes, 2022）。</p>
       </details>
-      <h3>參考文獻</h3>
-      <div class="refs">
-        <p>Aiken, L. S., &amp; West, S. G. (1991). <i>Multiple regression: Testing and interpreting interactions</i>. Sage.</p>
-        <p>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.). https://doi.org/10.1037/0000165-000</p>
-        <p>Bauer, D. J., &amp; Curran, P. J. (2005). Probing interactions in fixed and multilevel regression: Inferential and graphical techniques. <i>Multivariate Behavioral Research, 40</i>(3), 373–400. https://doi.org/10.1207/s15327906mbr4003_5</p>
-        <p>Finsaas, M. C., &amp; Goldstein, B. L. (2021). Do simple slopes follow-up tests lead us astray? Advancements in the visualization and reporting of interactions. <i>Psychological Methods, 26</i>(1), 38–60. https://doi.org/10.1037/met0000266</p>
-        <p>Hayes, A. F. (2022). <i>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</i> (3rd ed.). Guilford Press.</p>
-      </div>
+      <details class="grad"><summary>參考文獻</summary>
+        <div class="refs">
+          <p>Aiken, L. S., &amp; West, S. G. (1991). <i>Multiple regression: Testing and interpreting interactions</i>. Sage.</p>
+          <p>American Psychological Association. (2020). <i>Publication manual of the American Psychological Association</i> (7th ed.). https://doi.org/10.1037/0000165-000</p>
+          <p>Bauer, D. J., &amp; Curran, P. J. (2005). Probing interactions in fixed and multilevel regression: Inferential and graphical techniques. <i>Multivariate Behavioral Research, 40</i>(3), 373–400. https://doi.org/10.1207/s15327906mbr4003_5</p>
+          <p>Finsaas, M. C., &amp; Goldstein, B. L. (2021). Do simple slopes follow-up tests lead us astray? Advancements in the visualization and reporting of interactions. <i>Psychological Methods, 26</i>(1), 38–60. https://doi.org/10.1037/met0000266</p>
+          <p>Hayes, A. F. (2022). <i>Introduction to mediation, moderation, and conditional process analysis: A regression-based approach</i> (3rd ed.). Guilford Press.</p>
+        </div>
+      </details>
     </div>
 
-    <!-- ---------- 8 ---------- -->
-    <div class="panel quiz" data-panel="8">
+    <!-- ================= 第 10 章 自我檢測 ================= -->
+    <div class="step quiz" data-ch="10" data-s="1">
       <h2>自我檢測</h2>
       <p class="lead">選一個答案，馬上就會看到解析。第 2、3、5 題很多人第一次會選錯，錯了也沒關係，看解析就好。</p>
       <div id="quizBox"></div>
       <div class="qfoot"><p class="score" id="score"></p><button class="btn" id="quizReset">重新作答</button></div>
     </div>
+
+    <!-- ===== 右欄底部 ===== -->
+    <div class="sidefoot">
+      <p id="hintG">拖曳虛線右端的圓把手・→ 下一步</p>
+      <p id="hintA" hidden>點空白處新增 <span class="grpseg" id="addGrp"><button data-g="1" class="on">會員</button><button data-g="0">非會員</button></span>・拖曳移動・點兩下刪除 <button class="btn sm" id="delMode" aria-pressed="false">刪除模式（觸控用）</button></p>
+      <p id="hintB" hidden>點空白處新增（訂購次數取滑桿值）・拖曳移動・點兩下刪除・→ 下一步</p>
+      <p id="hint3" hidden>拖曳空白處旋轉・→ 下一步</p>
+      <p id="footReset"><button class="btn sm" id="resetData">↺ 回到原始資料</button>　教學用虛構資料，僅供課堂示範：外送平台 60 筆訂單的外送延遲、會員身分、每月訂購次數與滿意度；「熟客對延遲比較寬容」為教學設定。</p>
+    </div>
   </section>
 </main>
-
-<footer>教學用資料：外送平台 60 筆訂單的外送延遲、會員身分、每月訂購次數與滿意度為虛構數字；「熟客對延遲比較寬容」為教學設定，僅供課堂示範。</footer>
 </div>
 
 <script>
@@ -700,7 +925,10 @@ const B0=[-1.489,0.024,-1.057,0.668,1.331,-0.456,1.771,-0.021,-0.89,-0.179,1.111
 let uid=0;
 function genA(b0,b1,b2,b3){return A0.map((z,i)=>{const x=clamp(Math.round(12+7*z),0,35),m=i%2;return {x,m,y:clamp(Math.round(b0+b1*x+b2*m+b3*x*m+6*A2[i]),0,100),id:++uid};});}
 function genB(b0,b1,b2,b3){return B0.map((z,i)=>{const x=clamp(Math.round(12+7*z),0,35),w=clamp(Math.round(8+4*B1[i]),1,20);return {x,w,y:clamp(Math.round(b0+b1*x+b2*w+b3*x*w+6*B2[i]),0,100),id:++uid};});}
-const PRE={'A:normal':[86,-1.2,2,.7],'A:parallel':[86,-.85,2,0],'B:normal':[86,-1.4,.1,.09],'B:noint':[86,-.68,.1,0]};
+/* 第 8 章第 4 步：曲線資料（沒有調節效果；W 和 X 相關） */
+const curveY=x=>35+55*Math.exp(-x/10);
+function genC(){return B0.map((z,i)=>{const x=clamp(Math.round(12+7*z),0,35),w=clamp(Math.round(8+4*(.6*z+.8*B1[i])),1,20);return {x,w,y:clamp(Math.round(curveY(x)+6*B2[i]),0,100),id:++uid};});}
+const PRE={'A:normal':[86,-1.2,2,.7],'A:parallel':[86,-.85,2,0],'B:normal':[86,-1.4,.1,.09],'B:noint':[86,-.68,.1,0],'B:trap':[86,-.6,.1,.025]};
 const PNAME={'A:normal':'會員／非會員','A:parallel':'平行','B:normal':'訂購次數','B:noint':'沒有交互作用',edit:'已修改'};
 
 /* ================= 分析 ================= */
@@ -711,11 +939,13 @@ function anaA(pts){
   if(g1.length<3||g0.length<3)return S;
   const f=ols(y,[x,m,x.map((v,i)=>v*m[i])]),add=ols(y,[x,m]),pool=ols(y,[x]);
   const r1=ols(g1.map(p=>p.y),[g1.map(p=>p.x)]),r0=ols(g0.map(p=>p.y),[g0.map(p=>p.x)]);
-  if(!f.ok||!add.ok||!r1.ok||!r0.ok)return S;
+  if(!f.ok||!add.ok||!r1.ok||!r0.ok||!pool.ok)return S;
   const dR2=f.R2-add.R2,Fch=(dR2/1)/((1-f.R2)/f.dfE);
-  return Object.assign(S,{ok:true,f,add,pool,r1,r0,dR2,Fch,pch:fPval(Fch,1,f.dfE)});
+  const cen=g=>({x:mean(g.map(p=>p.x)),y:mean(g.map(p=>p.y))});
+  return Object.assign(S,{ok:true,f,add,pool,r1,r0,dR2,Fch,pch:fPval(Fch,1,f.dfE),c1:cen(g1),c0:cen(g0)});
 }
 function vifs(cols){return cols.map((c,j)=>{const o=cols.filter((_,k)=>k!==j),m=ols(c,o);return m.ok?1/(1-m.R2):NaN;});}
+function median(a){const s=a.slice().sort((p,q)=>p-q),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2;}
 function anaB(pts){
   const S={n:pts.length,ok:false};if(pts.length<6)return S;
   const x=pts.map(p=>p.x),w=pts.map(p=>p.w),y=pts.map(p=>p.y),mx=mean(x),mw=mean(w),sw=sd(w);
@@ -727,12 +957,28 @@ function anaB(pts){
   const tc=raw.tc,qa=raw.b[3]**2-tc*tc*V[3][3],qb=2*(raw.b[1]*raw.b[3]-tc*tc*V[1][3]),qc=raw.b[1]**2-tc*tc*V[1][1],disc=qb*qb-4*qa*qc;
   let jn=null;if(disc>=0&&Math.abs(qa)>1e-12){jn=[(-qb-Math.sqrt(disc))/(2*qa),(-qb+Math.sqrt(disc))/(2*qa)].sort((a,b)=>a-b);}
   const dR2=cen.R2-add.R2,Fch=dR2/((1-cen.R2)/cen.dfE);
-  return Object.assign(S,{ok:true,x,w,y,mx,mw,sw,raw,cen,add,V,slope,jn,qa,dR2,Fch,pch:fPval(Fch,1,cen.dfE),
+  /* 兩條斜率的差（+1SD 減 −1SD）＝ 2SD × b₃ */
+  const diff={b:2*sw*raw.b[3],se:2*sw*raw.se[3]};diff.t=diff.b/diff.se;diff.p=tPval2(Math.abs(diff.t),raw.dfE);diff.lo=diff.b-raw.tc*diff.se;diff.hi=diff.b+raw.tc*diff.se;
+  return Object.assign(S,{ok:true,x,w,y,mx,mw,sw,raw,cen,add,V,slope,jn,qa,dR2,Fch,pch:fPval(Fch,1,cen.dfE),diff,
     vifRaw:vifs([x,w,xw]),vifCen:vifs([xc,wc,xcwc]),wmin:Math.min(...w),wmax:Math.max(...w)});
+}
+/* 中位數切組：高於中位數 = 1 */
+function anaSplit(pts){
+  const x=pts.map(p=>p.x),w=pts.map(p=>p.w),y=pts.map(p=>p.y),med=median(w),D=w.map(v=>v>med?1:0);
+  const f=ols(y,[x,D,x.map((v,i)=>v*D[i])]);if(!f.ok)return {ok:false};
+  return {ok:true,med,D,f,nHi:D.reduce((a,b)=>a+b,0)};
+}
+function anaC(pts){
+  const x=pts.map(p=>p.x),w=pts.map(p=>p.w),y=pts.map(p=>p.y);
+  const lin=ols(y,[x,w,x.map((v,i)=>v*w[i])]),quad=ols(y,[x,w,x.map((v,i)=>v*w[i]),x.map(v=>v*v)]);
+  const mx=mean(x),mw=mean(w),r=x.reduce((s,v,i)=>s+(v-mx)*(w[i]-mw),0)/Math.sqrt(x.reduce((s,v)=>s+(v-mx)**2,0)*w.reduce((s,v)=>s+(v-mw)**2,0));
+  return {lin,quad,r,mw,sw:sd(w)};
 }
 
 /* ================= 狀態 ================= */
-const st={A:genA(...PRE['A:normal']),B:genB(...PRE['B:normal']),preA:'A:normal',preB:'B:normal',tab:1,revealed:false,addG:1,Wsel:8,dim:2,delMode:false,sel:null,dAx:null,dAy:null,dBx:null,dBw:null,dBy:null,sim:null,simSeed:1,simB3:.09};
+const st={A:genA(...PRE['A:normal']),B:genB(...PRE['B:normal']),T:genB(...PRE['B:trap']),C:genC(),preA:'A:normal',preB:'B:normal',
+  ch:1,s:1,view:'A',revealed:false,guess:{1:-0.8,0:-0.8},addG:1,Wsel:8,delMode:false,sel:null,
+  dAx:null,dAy:null,dBx:null,dBw:null,dBy:null,sim:null,simSeed:1,simB3:.09,split:true,splitSim:null,trap:false,morph:1};
 function niceDom(arr,opt={}){
   if(arr.length<2)return {x0:0,x1:100,s:20};
   let lo=Math.min(...arr),hi=Math.max(...arr);const pad=Math.max((hi-lo)*(opt.pad??0.1),1e-6);
@@ -744,6 +990,7 @@ function niceDom(arr,opt={}){
 function refit(){
   st.dAx=niceDom(st.A.map(p=>p.x),{min:0});st.dAy=niceDom(st.A.map(p=>p.y),{min:0,max:100});
   st.dBx=niceDom(st.B.map(p=>p.x),{min:0});st.dBw=niceDom(st.B.map(p=>p.w),{min:0});st.dBy=niceDom(st.B.map(p=>p.y),{min:0,max:100});
+  st.dCx=niceDom(st.C.map(p=>p.x),{min:0});st.dCy=niceDom(st.C.map(p=>p.y),{min:0,max:100});
   const ws=st.B.map(p=>p.w);if(ws.length){$('wSl').min=Math.min(...ws);$('wSl').max=Math.max(...ws);st.Wsel=clamp(st.Wsel,Math.min(...ws),Math.max(...ws));$('wSl').value=st.Wsel;}
   render();
 }
@@ -755,12 +1002,12 @@ let MAP=null;
 function setMap(dx,dy,box){const b=box||{l:M.l,r:W-M.r,t:M.t,b:H-M.b};
   MAP={dx,dy,b,X:v=>b.l+(v-dx.x0)/(dx.x1-dx.x0)*(b.r-b.l),Y:v=>b.b-(v-dy.x0)/(dy.x1-dy.x0)*(b.b-b.t),iX:px=>dx.x0+(px-b.l)/(b.r-b.l)*(dx.x1-dx.x0),iY:py=>dy.x0+(b.b-py)/(b.b-b.t)*(dy.x1-dy.x0)};return MAP;}
 const fmtTick=v=>Math.abs(v)<1e-9?'0':(v<0?'−':'')+(+Math.abs(v).toFixed(4));
-function axes(xl,yl,fs=12){const {dx,dy,b,X,Y}=MAP;let g='';
+function axes(xl,yl,fs=12,opt={}){const {dx,dy,b,X,Y}=MAP;let g='';const ox=opt.yOff??46;
   for(let v=Math.ceil(dy.x0/dy.s)*dy.s;v<=dy.x1+1e-9;v+=dy.s){const vv=+v.toFixed(6);g+=`<line x1="${b.l}" x2="${b.r}" y1="${Y(vv)}" y2="${Y(vv)}" stroke="#ECE9F7"/><text x="${b.l-8}" y="${Y(vv)+5}" text-anchor="end" font-size="${fs+2}" fill="#7C819C">${fmtTick(vv)}</text>`;}
   for(let v=Math.ceil(dx.x0/dx.s)*dx.s;v<=dx.x1+1e-9;v+=dx.s){const vv=+v.toFixed(6);g+=`<line y1="${b.t}" y2="${b.b}" x1="${X(vv)}" x2="${X(vv)}" stroke="#F4F2FA"/><text x="${X(vv)}" y="${b.b+19}" text-anchor="middle" font-size="${fs+2}" fill="#7C819C">${fmtTick(vv)}</text>`;}
   g+=`<line x1="${b.l}" x2="${b.r}" y1="${b.b}" y2="${b.b}" stroke="#A9A5C8"/><line x1="${b.l}" x2="${b.l}" y1="${b.t}" y2="${b.b}" stroke="#A9A5C8"/>`;
   g+=`<text x="${(b.l+b.r)/2}" y="${b.b+42}" text-anchor="middle" font-size="16" fill="#555B7A" font-weight="500">${xl}</text>`;
-  g+=`<text transform="translate(${b.l-46} ${(b.t+b.b)/2}) rotate(-90)" text-anchor="middle" font-size="16" fill="#555B7A" font-weight="500">${yl}</text>`;return g;}
+  if(yl)g+=`<text transform="translate(${b.l-ox} ${(b.t+b.b)/2}) rotate(-90)" text-anchor="middle" font-size="16" fill="#555B7A" font-weight="500">${yl}</text>`;return g;}
 function clipLine(b0,b1,color,w,extra=''){const {dx,dy,X,Y}=MAP,cand=[[dx.x0,b0+b1*dx.x0],[dx.x1,b0+b1*dx.x1]];
   if(Math.abs(b1)>1e-12)cand.push([(dy.x0-b0)/b1,dy.x0],[(dy.x1-b0)/b1,dy.x1]);
   const ins=cand.filter(([x,y])=>x>=dx.x0-1e-9&&x<=dx.x1+1e-9&&y>=dy.x0-1e-9&&y<=dy.x1+1e-9).sort((a,b)=>a[0]-b[0]);
@@ -772,74 +1019,151 @@ const sgn=v=>v<0?' − ':' + ';
 const noLead=t=>t.replace(/^(−?)0\./,'$1.');
 const pfmt=p=>!Number.isFinite(p)?'—':(p<0.001?'< .001':noLead(p.toFixed(3)));
 const peq=p=>p<0.001?'p < .001':'p = '+pfmt(p);
-function wColor(v){const d=st.dBw,t=clamp((v-d.x0)/((d.x1-d.x0)||1),0,1),a=[207,196,251],b=[46,28,134];return `rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*t)).join(',')})`;}
-function labelStack(L,x,anchor){L.sort((a,b)=>a.y-b.y);for(let k=1;k<L.length;k++)if(L[k].y-L[k-1].y<22)L[k].y=L[k-1].y+22;
+const peqi=p=>p<0.001?'<i>p</i> &lt; .001':'<i>p</i> = '+pfmt(p);
+function wColorD(v,d){const t=clamp((v-d.x0)/((d.x1-d.x0)||1),0,1),a=[207,196,251],b=[46,28,134];return `rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*t)).join(',')})`;}
+const wColor=v=>wColorD(v,st.dBw);
+function labelStack(L,x,anchor,minY=M.t+16){L.sort((a,b)=>a.y-b.y);if(L.length&&L[0].y<minY)L[0].y=minY;for(let k=1;k<L.length;k++)if(L[k].y-L[k-1].y<22)L[k].y=L[k-1].y+22;
   const over=L.length?Math.max(0,L[L.length-1].y-(H-M.b-6)):0;L.forEach(l=>l.y-=over);
   return L.map(l=>`<text x="${x}" y="${l.y-10}" text-anchor="${anchor}" font-size="16" font-weight="800" fill="${l.c}">${l.t}</text>`).join('');}
+const pill=(txt,wd)=>`<rect x="${W-M.r-wd-10}" y="${M.t+10}" width="${wd}" height="36" rx="18" fill="#F9E900"/><text class="nostroke" x="${W-M.r-wd/2-10}" y="${M.t+34}" text-anchor="middle" font-size="17" font-weight="900" fill="#0A1045">${txt}</text>`;
+const legendA=()=>`<g transform="translate(${M.l+12} ${H-M.b-66})"><rect width="170" height="56" rx="8" fill="#fff" fill-opacity=".92" stroke="#DDD8F5"/><circle cx="18" cy="18" r="7" fill="#6C4BEF"/><text x="32" y="23" font-size="15" fill="#0A1045">會員（W = 1）</text><rect x="11" y="32" width="14" height="14" rx="2" fill="#D61FA3"/><text x="32" y="45" font-size="15" fill="#0A1045">非會員（W = 0）</text></g>`;
+const legendW=(lbl='點的顏色＝每月訂購次數')=>`<g transform="translate(${M.l+12} ${H-M.b-62})"><rect width="230" height="52" rx="8" fill="#fff" fill-opacity=".92" stroke="#DDD8F5"/><text x="10" y="20" font-size="15" fill="#555B7A" font-weight="700">${lbl}</text><rect x="10" y="28" width="120" height="12" rx="3" fill="url(#wGrad)"/><text x="136" y="40" font-size="14" fill="#555B7A">少→多</text></g>`;
 
 /* ================= 主繪圖 ================= */
+const VIEWS={1:'A',2:'A',3:'A',5:'3D',7:'CEN',9:'APA',10:'QUIZ'};
+function viewOf(ch,s){if(VIEWS[ch])return VIEWS[ch];if(ch===4)return s<4?'B':'JN';if(ch===6)return s===1?'TYPES':'SPLIT';if(ch===8)return ['SIM','PATH','FOREST','CURVE'][s-1];}
 function render(){
-  const t=st.tab;
-  const SA=anaA(st.A),SB=anaB(st.B);
-  if(t<=3)drawA(SA);
-  else if(t===4){if(st.dim===3)draw3D(SB);else drawB(SB);}
-  else if(t===5)drawCen(SB);
-  else if(t===6)drawSim();
+  const v=st.view,SA=anaA(st.A),SB=anaB(st.B);
+  if(v==='A')drawA(SA);else if(v==='B')drawB(SB);else if(v==='JN')drawCond(SB);else if(v==='3D')draw3D(SB);
+  else if(v==='TYPES')drawTypes(SA,SB);else if(v==='SPLIT')drawSplit(SB);else if(v==='CEN')drawCen(SB);
+  else if(v==='SIM')drawSim();else if(v==='PATH')drawPath();else if(v==='FOREST')drawForest();else if(v==='CURVE')drawCurve();
   updatePanels(SA,SB);
 }
-function ptA(p,X,Y){const sel=st.sel===p.id;const cx=X(p.x),cy=Y(p.y);
-  let s=p.m===1?`<circle cx="${cx}" cy="${cy}" r="${sel?9:7.5}" fill="#6C4BEF" stroke="#fff" stroke-width="2"/>`:`<rect x="${cx-7}" y="${cy-7}" width="14" height="14" rx="2" fill="#D61FA3" stroke="#fff" stroke-width="2"/>`;
+function ptA(p,X,Y,op=1){const sel=st.sel===p.id;const cx=X(p.x),cy=Y(p.y);
+  let s=p.m===1?`<circle cx="${cx}" cy="${cy}" r="${sel?9:7.5}" fill="#6C4BEF" fill-opacity="${op}" stroke="#fff" stroke-width="2"/>`:`<rect x="${cx-7}" y="${cy-7}" width="14" height="14" rx="2" fill="#D61FA3" fill-opacity="${op}" stroke="#fff" stroke-width="2"/>`;
   if(sel)s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="none" stroke="#0A1045" stroke-width="2"/>`;return s;}
+/* 第 1 章：猜測線的把手位置 */
+const GX={1:10,0:16};
+function guessHandle(S,g){const c=g===1?S.c1:S.c0,x=c.x+GX[g];return {x,y:c.y+st.guess[g]*GX[g],c};}
+/* 第 3 章第 1 步：亮起來的 4 筆 */
+function xwPick(){const mem=st.A.filter(p=>p.m===1),non=st.A.filter(p=>p.m===0);const pick=(arr,k)=>arr.slice().sort((a,b)=>a.x-b.x)[Math.floor(k*(arr.length-1))];
+  if(mem.length<2||non.length<2)return [];return [pick(mem,.15),pick(mem,.85),pick(non,.3),pick(non,.7)].filter((v,i,a)=>v&&a.indexOf(v)===i);}
 function drawA(S){
-  const t=st.tab;setMap(st.dAx,st.dAy);const {X,Y}=MAP;
+  const ch=st.ch,s=st.s;setMap(st.dAx,st.dAy);const {X,Y}=MAP;
   let g=axes('外送延遲 X（分鐘，比預估晚多少）','滿意度 Y（分）');
-  const lines=S.ok&&(t>1||st.revealed);let lab=[],lab2='';
+  let lab=[],top='';
+  const guessMode=ch===1&&s===1,showGroup=S.ok&&((ch===1&&s===2)||(ch===2&&s>=2)||(ch===3&&s>=2)),showPool=S.ok&&ch===2&&s===1;
+  const hi=ch===3&&s===1?xwPick():[];
   g+='<g clip-path="url(#plotClip)">';
-  if(lines){
-    if(t===2&&$('showPooled').checked)g+=LS(S.pool.b[0],S.pool.b[1],'#555B7A',3,'stroke-dasharray="9 7"');
-    if(t===3&&$('showAdd').checked){const a=S.add.b;g+=LS(a[0],a[1],'#6C4BEF',2.4,'stroke-dasharray="8 6" stroke-opacity=".7"')+LS(a[0]+a[2],a[1],'#D61FA3',2.4,'stroke-dasharray="8 6" stroke-opacity=".7"');}
+  if(S.ok&&(guessMode||(ch===1&&s===2))){[1,0].forEach(gg=>{const h=guessHandle(S,gg),c=h.c,col=gg===1?'#6C4BEF':'#D61FA3';
+    g+=LS(c.y-st.guess[gg]*c.x,st.guess[gg],col,guessMode?3:2,`stroke-dasharray="10 7" stroke-opacity="${guessMode?.95:.45}"`);});}
+  if(showPool){const l=clipLine(S.pool.b[0],S.pool.b[1],'#555B7A',4.5);if(l){g+=l.s;lab.push({y:l.end[1],t:`不分組 斜率 ${fmt(S.pool.b[1],2)}`,c:'#555B7A'});}}
+  if(showGroup){
+    if(ch===3&&s===3){const a=S.add.b;g+=LS(a[0],a[1],'#6C4BEF',2.4,'stroke-dasharray="8 6" stroke-opacity=".75"')+LS(a[0]+a[2],a[1],'#D61FA3',2.4,'stroke-dasharray="8 6" stroke-opacity=".75"');}
     const l1=clipLine(S.r1.b[0],S.r1.b[1],'#6C4BEF',4),l0=clipLine(S.r0.b[0],S.r0.b[1],'#D61FA3',4);
     if(l0)g+=l0.s;if(l1)g+=l1.s;
     if(l1)lab.push({y:l1.end[1],t:`會員 斜率 ${fmt(S.r1.b[1],2)}`,c:'#4B32B8'});
     if(l0)lab.push({y:l0.end[1],t:`非會員 斜率 ${fmt(S.r0.b[1],2)}`,c:'#A3127B'});
-    if(t===3){const f=S.f.b,x0=st.dAx.x0;if(x0<=0){const ya=Y(f[0]),yb=Y(f[0]+f[2]);
+    if(ch===3&&s===2){const f=S.f.b;if(st.dAx.x0<=0){const ya=Y(f[0]),yb=Y(f[0]+f[2]);
       g+=`<line x1="${X(0)+14}" x2="${X(0)+14}" y1="${ya}" y2="${yb}" stroke="#0A1045" stroke-width="2.5"/><line x1="${X(0)+8}" x2="${X(0)+20}" y1="${ya}" y2="${ya}" stroke="#0A1045" stroke-width="2"/><line x1="${X(0)+8}" x2="${X(0)+20}" y1="${yb}" y2="${yb}" stroke="#0A1045" stroke-width="2"/>`;
-      lab2+=`<text x="${X(0)+26}" y="${Math.min(ya,yb)-8}" font-size="16" font-weight="800" fill="#0A1045">b₂ = ${fmt(f[2],2)}（準時那一點的差）</text>`;}}
+      top+=`<text x="${X(0)+26}" y="${Math.min(ya,yb)-8}" font-size="16" font-weight="800" fill="#0A1045">b₂ = ${fmt(f[2],2)}（準時那一點的差）</text>`;}}
   }
   g+='</g>';
-  for(const p of st.A)g+=ptA(p,X,Y);
-  if(lines){const flip=true;g+=labelStack(lab,W-M.r-6,'end');}
-  g+=lab2;
-  if(lines&&(t===2||t===3)){const d=S.r1.b[1]-S.r0.b[1];
-    g+=`<rect x="${W-M.r-(t===3?260:220)-10}" y="${M.t+10}" width="${t===3?260:220}" height="36" rx="18" fill="#F9E900"/><text class="nostroke" x="${W-M.r-(t===3?260:220)+6}" y="${M.t+34}" font-size="17" font-weight="900" fill="#0A1045">斜率差 ${fmt(d,2)}${t===3?' = b₃':''}</text>`;}
-  g+=`<g transform="translate(${M.l+12} ${H-M.b-66})"><rect width="170" height="56" rx="8" fill="#fff" fill-opacity=".92" stroke="#DDD8F5"/><circle cx="18" cy="18" r="7" fill="#6C4BEF"/><text x="32" y="23" font-size="15" fill="#0A1045">會員（W = 1）</text><rect x="11" y="32" width="14" height="14" rx="2" fill="#D61FA3"/><text x="32" y="45" font-size="15" fill="#0A1045">非會員（W = 0）</text></g>`;
+  const fade=ch===3&&s===1;
+  for(const p of st.A)g+=ptA(p,X,Y,fade&&!hi.includes(p)?.28:1);
+  if(fade){hi.forEach(p=>{const xw=p.x*p.m;g+=`<text x="${X(p.x)+12}" y="${Y(p.y)+(p.m?-14:28)}" font-size="16" font-weight="800" fill="${p.m?'#4B32B8':'#A3127B'}">X × W = ${fmt(p.x,0)} × ${p.m} = ${fmt(xw,0)}</text>`;});}
+  if(S.ok&&(guessMode||(ch===1&&s===2))){[1,0].forEach(gg=>{const h=guessHandle(S,gg),col=gg===1?'#6C4BEF':'#D61FA3';
+    if(guessMode){g+=`<circle cx="${X(h.x)}" cy="${Y(h.y)}" r="13" fill="#fff" stroke="${col}" stroke-width="4"/><circle cx="${X(h.x)}" cy="${Y(h.y)}" r="5" fill="${col}"/>`;
+      g+=`<text x="${X(h.x)+18}" y="${Y(h.y)+6}" font-size="16" font-weight="800" fill="${gg?'#4B32B8':'#A3127B'}">${gg?'會員':'非會員'}？</text>`;}});}
+  g+=labelStack(lab,W-M.r-6,'end',M.t+64);g+=top;
+  if(S.ok){const d=S.r1.b[1]-S.r0.b[1];
+    if(ch===1&&s===2)g+=pill(`晚 10 分鐘：會員 ${fmt(10*S.r1.b[1],1)}、非會員 ${fmt(10*S.r0.b[1],1)}`,380);
+    else if((ch===2&&s>=2)||(ch===3&&s===2))g+=pill(`斜率差 ${fmt(d,2)}${ch===3?' = b₃':''}`,ch===3?240:200);
+    else if(ch===3&&s===3)g+=pill(`ΔR² = ${noLead(fmt(S.dR2,3))}`,200);
+    else if(ch===3&&s===4)g+=pill(`F = ${fmt(S.Fch,2)} = t²`,210);}
+  g+=legendA();
   layer.innerHTML=g;
 }
 function drawB(S){
-  setMap(st.dBx,st.dBy);const {X,Y}=MAP;
+  const s=st.s;setMap(st.dBx,st.dBy);const {X,Y}=MAP;
   let g=axes('外送延遲 X（分鐘）','滿意度 Y（分）');
   g+='<g clip-path="url(#plotClip)">';let lab=[];
   if(S.ok){const r=S.raw.b,line=Wv=>[r[0]+r[2]*Wv,r[1]+r[3]*Wv];
-    [[S.mw-S.sw,'#BDB0F7','−1SD'],[S.mw,'#6C4BEF','平均'],[S.mw+S.sw,'#2E1C86','+1SD']].forEach(([Wv,c,nm])=>{const [a,b]=line(Wv),l=clipLine(a,b,c,3.4);if(l){g+=l.s;lab.push({y:l.end[1],t:`${nm}（${fmt(Wv,1)} 次）${fmt(b,2)}`,c:c==='#BDB0F7'?'#7C6BD6':c});}});
-    const [a,b]=line(st.Wsel),l=clipLine(a,b,'#D61FA3',4,'stroke-dasharray="10 6"');if(l){g+=l.s;lab.push({y:l.end[1],t:`你選的 ${st.Wsel} 次：${fmt(b,2)}`,c:'#A3127B'});}
+    if(s===2)[[S.mw-S.sw,'#BDB0F7','−1SD'],[S.mw,'#6C4BEF','平均'],[S.mw+S.sw,'#2E1C86','+1SD']].forEach(([Wv,c,nm])=>{const [a,b]=line(Wv),l=clipLine(a,b,c,4);if(l){g+=l.s;lab.push({y:l.end[1],t:`${nm}（${fmt(Wv,1)} 次）${fmt(b,2)}`,c:c==='#BDB0F7'?'#7C6BD6':c});}});
+    else{const [a,b]=line(st.Wsel),l=clipLine(a,b,'#D61FA3',4.5,'stroke-dasharray="10 6"');if(l){g+=l.s;lab.push({y:l.end[1],t:`W = ${st.Wsel} 次：斜率 ${fmt(b,2)}`,c:'#A3127B'});}}
   }
   g+='</g>';
-  for(const p of st.B){const sel=st.sel===p.id;g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${sel?9:7}" fill="${wColor(p.w)}" stroke="#0A1045" stroke-width="1.1"/>`;if(sel)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="13" fill="none" stroke="#0A1045" stroke-width="2"/>`;}
-  g+=labelStack(lab,W-M.r-6,'end');
-  g+=`<g transform="translate(${M.l+12} ${H-M.b-62})"><rect width="230" height="52" rx="8" fill="#fff" fill-opacity=".92" stroke="#DDD8F5"/><text x="10" y="20" font-size="15" fill="#555B7A" font-weight="700">點的顏色＝每月訂購次數</text><rect x="10" y="28" width="120" height="12" rx="3" fill="url(#wGrad)"/><text x="136" y="40" font-size="14" fill="#555B7A">少→多</text></g>`;
+  const op=s===2?.45:1;
+  for(const p of st.B){const sel=st.sel===p.id;g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${sel?9:7}" fill="${wColor(p.w)}" fill-opacity="${op}" stroke="#0A1045" stroke-opacity="${op}" stroke-width="1.1"/>`;if(sel)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="13" fill="none" stroke="#0A1045" stroke-width="2"/>`;}
+  g+=labelStack(lab,W-M.r-6,'end',M.t+64);
+  if(S.ok&&s===3){const q=S.slope(st.Wsel);g+=pill(`${q.p<.05?'顯著':'不顯著'}：${peq(q.p)}`,230);}
+  g+=legendW();
+  layer.innerHTML=g;
+}
+/* 第 4 章第 4 步：條件效果圖（Johnson–Neyman） */
+function drawCond(S){
+  if(!S.ok){layer.innerHTML='';return;}
+  const w0=Math.min(S.wmin,1),w1=Math.max(S.wmax,20),N=120,pts=[];for(let i=0;i<=N;i++){const Wv=w0+(w1-w0)*i/N;pts.push(S.slope(Wv));}
+  const dy=niceDom([0,...pts.map(p=>p.lo),...pts.map(p=>p.hi)],{pad:.05}),dx={x0:w0,x1:w1,s:w1-w0>15?5:2};
+  setMap(dx,dy);const {X,Y,b}=MAP;let g='';
+  for(let i=0;i<N;i++){const p=pts[i];if(p.hi<0||p.lo>0)g+=`<rect x="${X(p.W)}" y="${b.t}" width="${X(pts[i+1].W)-X(p.W)+0.6}" height="${b.b-b.t}" fill="#F3F0FF"/>`;}
+  g+=axes('每月訂購次數 W','延遲的簡單斜率（b₁ + b₃W）');
+  g+=`<path d="M${pts.map(p=>X(p.W).toFixed(1)+' '+Y(p.hi).toFixed(1)).join('L')}L${pts.slice().reverse().map(p=>X(p.W).toFixed(1)+' '+Y(p.lo).toFixed(1)).join('L')}Z" fill="#6C4BEF" fill-opacity=".2"/>`;
+  g+=`<path d="M${pts.map(p=>X(p.W).toFixed(1)+' '+Y(p.b).toFixed(1)).join('L')}" fill="none" stroke="#6C4BEF" stroke-width="4"/>`;
+  g+=`<line x1="${b.l}" x2="${b.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#555B7A" stroke-width="2"/><text x="${b.l+8}" y="${Y(0)-8}" font-size="15" fill="#555B7A" font-weight="700">斜率 = 0</text>`;
+  /* 資料範圍 */
+  g+=`<line x1="${X(S.wmin)}" x2="${X(S.wmax)}" y1="${b.b-4}" y2="${b.b-4}" stroke="#0A1045" stroke-width="5" stroke-opacity=".35"/><text x="${X(S.wmax)}" y="${b.b-12}" text-anchor="end" font-size="14" fill="#555B7A">資料範圍 ${S.wmin}～${S.wmax} 次</text>`;
+  if(S.jn)S.jn.forEach(j=>{if(j>=w0&&j<=w1)g+=`<line x1="${X(j)}" x2="${X(j)}" y1="${b.t}" y2="${b.b}" stroke="#0A1045" stroke-width="2" stroke-dasharray="6 4"/><text x="${X(j)+6}" y="${b.t+20}" font-size="17" font-weight="900" fill="#0A1045">分界點 ${fmt(j,2)} 次</text>`;});
+  const q=S.slope(st.Wsel);
+  g+=`<line x1="${X(st.Wsel)}" x2="${X(st.Wsel)}" y1="${b.t}" y2="${b.b}" stroke="#D61FA3" stroke-width="3"/><circle cx="${X(st.Wsel)}" cy="${Y(q.b)}" r="7" fill="#D61FA3" stroke="#fff" stroke-width="2"/>`;
+  const right=X(st.Wsel)>W-M.r-230;g+=`<text x="${X(st.Wsel)+(right?-10:10)}" y="${Y(q.b)+(q.b<(dy.x0+dy.x1)/2?-14:26)}" text-anchor="${right?'end':'start'}" font-size="16" font-weight="800" fill="#A3127B">W = ${st.Wsel}：${fmt(q.b,2)} [${fmt(q.lo,2)}, ${fmt(q.hi,2)}]</text>`;
+  g+=`<g transform="translate(${b.r-250} ${b.b-70})"><rect width="244" height="44" rx="8" fill="#fff" fill-opacity=".92" stroke="#DDD8F5"/><rect x="10" y="14" width="18" height="14" fill="#6C4BEF" fill-opacity=".2"/><text x="34" y="26" font-size="14" fill="#555B7A">95% 信賴帶；淡紫底＝顯著</text></g>`;
+  layer.innerHTML=g;
+}
+function drawTypes(SA,SB){
+  let g='';const bx1={l:70,r:320,t:70,b:400},bx2={l:420,r:660,t:70,b:400};
+  g+=`<text x="${(bx1.l+bx1.r)/2}" y="34" text-anchor="middle" font-size="19" font-weight="900" fill="#0A1045">名目 W：每組一條線</text><text x="${(bx1.l+bx1.r)/2}" y="56" text-anchor="middle" font-size="15" fill="#555B7A">會員／非會員</text>`;
+  g+=`<text x="${(bx2.l+bx2.r)/2}" y="34" text-anchor="middle" font-size="19" font-weight="900" fill="#0A1045">連續 W：斜率連續滑動</text><text x="${(bx2.l+bx2.r)/2}" y="56" text-anchor="middle" font-size="15" fill="#555B7A">每月訂購次數 1～20 次</text>`;
+  setMap(st.dAx,st.dAy,bx1);let {X,Y}=MAP;g+=axes('外送延遲','滿意度',11);
+  for(const p of st.A)g+=p.m?`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="#6C4BEF" fill-opacity=".35"/>`:`<rect x="${X(p.x)-4}" y="${Y(p.y)-4}" width="8" height="8" fill="#D61FA3" fill-opacity=".35"/>`;
+  if(SA.ok){g+=LS(SA.r1.b[0],SA.r1.b[1],'#6C4BEF',4)+LS(SA.r0.b[0],SA.r0.b[1],'#D61FA3',4);
+    const l1=clipLine(SA.r1.b[0],SA.r1.b[1],'',0),l0=clipLine(SA.r0.b[0],SA.r0.b[1],'',0);
+    if(l1)g+=`<text x="${l1.end[0]-4}" y="${l1.end[1]-10}" text-anchor="end" font-size="15" font-weight="800" fill="#4B32B8">會員</text>`;
+    if(l0)g+=`<text x="${l0.end[0]-4}" y="${l0.end[1]+20}" text-anchor="end" font-size="15" font-weight="800" fill="#A3127B">非會員</text>`;}
+  setMap(st.dBx,st.dBy,bx2);({X,Y}=MAP);g+=axes('外送延遲','',11);
+  for(const p of st.B)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="${wColor(p.w)}" fill-opacity=".35"/>`;
+  if(SB.ok){const r=SB.raw.b;for(let Wv=SB.wmin;Wv<=SB.wmax;Wv++)g+=LS(r[0]+r[2]*Wv,r[1]+r[3]*Wv,wColor(Wv),2.2);
+    g+=`<text x="${bx2.r-4}" y="${bx2.t+18}" text-anchor="end" font-size="15" font-weight="800" fill="#2E1C86">顏色愈深＝訂得愈多</text>`;}
+  layer.innerHTML=g;
+}
+function drawSplit(S){
+  setMap(st.dBx,st.dBy);const {X,Y}=MAP;let g=axes('外送延遲 X（分鐘）','滿意度 Y（分）');
+  const sp=anaSplit(st.B);let lab=[];
+  g+='<g clip-path="url(#plotClip)">';
+  if(st.split&&sp.ok){const f=sp.f.b,lh=clipLine(f[0]+f[2],f[1]+f[3],'#6C4BEF',4.5),ll=clipLine(f[0],f[1],'#D61FA3',4.5);
+    if(ll){g+=ll.s;lab.push({y:ll.end[1],t:`低（≤ ${fmt(sp.med,0)} 次）${fmt(f[1],2)}`,c:'#A3127B'});}
+    if(lh){g+=lh.s;lab.push({y:lh.end[1],t:`高（> ${fmt(sp.med,0)} 次）${fmt(f[1]+f[3],2)}`,c:'#4B32B8'});}}
+  else if(S.ok){const r=S.raw.b;[[S.mw-S.sw,'#BDB0F7','−1SD'],[S.mw,'#6C4BEF','平均'],[S.mw+S.sw,'#2E1C86','+1SD']].forEach(([Wv,c,nm])=>{const l=clipLine(r[0]+r[2]*Wv,r[1]+r[3]*Wv,c,4);if(l){g+=l.s;lab.push({y:l.end[1],t:`${nm} ${fmt(r[1]+r[3]*Wv,2)}`,c:c==='#BDB0F7'?'#7C6BD6':c});}});}
+  g+='</g>';
+  for(const p of st.B){if(st.split&&sp.ok){const hi=p.w>sp.med;g+=hi?`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="#6C4BEF" stroke="#fff" stroke-width="1.5"/>`:`<rect x="${X(p.x)-6.5}" y="${Y(p.y)-6.5}" width="13" height="13" rx="2" fill="#D61FA3" stroke="#fff" stroke-width="1.5"/>`;}
+    else g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="7" fill="${wColor(p.w)}" stroke="#0A1045" stroke-width="1"/>`;}
+  g+=labelStack(lab,W-M.r-6,'end',M.t+64);
+  g+=pill(st.split?'中位數切成兩組：訂 9 次＝訂 20 次':'保留連續：每個人的次數都算數',st.split?380:350);
+  if(!st.split)g+=legendW();
   layer.innerHTML=g;
 }
 function drawCen(S){
-  setMap(st.dBx,st.dBy);const {X,Y}=MAP;let g=axes('外送延遲 X（分鐘）','滿意度 Y（分）');
+  const s=st.s;setMap(st.dBx,st.dBy);const {X,Y}=MAP;let g=axes('外送延遲 X（分鐘）','滿意度 Y（分）');
   g+='<g clip-path="url(#plotClip)">';
-  if(S.ok){const r=S.raw.b;g+=LS(r[0],r[1],'#555B7A',3,'stroke-dasharray="9 7"');g+=LS(r[0]+r[2]*S.mw,r[1]+r[3]*S.mw,'#6C4BEF',4);
-    g+=`<line x1="${X(S.mx)}" x2="${X(S.mx)}" y1="${M.t}" y2="${H-M.b}" stroke="#A9A5C8" stroke-dasharray="4 4"/>`;}
+  if(S.ok){const r=S.raw.b;g+=LS(r[0],r[1],'#555B7A',s===1?4:3,'stroke-dasharray="10 7"');if(s>=2)g+=LS(r[0]+r[2]*S.mw,r[1]+r[3]*S.mw,'#6C4BEF',4.5);
+    if(s>=2)g+=`<line x1="${X(S.mx)}" x2="${X(S.mx)}" y1="${M.t}" y2="${H-M.b}" stroke="#A9A5C8" stroke-dasharray="4 4"/>`;}
   g+='</g>';
-  for(const p of st.B)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6.5" fill="${wColor(p.w)}" stroke="#0A1045" stroke-width="1" fill-opacity=".8"/>`;
+  for(const p of st.B)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6.5" fill="${wColor(p.w)}" stroke="#0A1045" stroke-width="1" fill-opacity=".45" stroke-opacity=".45"/>`;
   if(S.ok){const r=S.raw.b;
     g+=`<text x="${M.l+12}" y="${M.t+24}" font-size="17" font-weight="800" fill="#555B7A">灰虛線：W = 0 次的斜率 ${fmt(r[1],2)}（未中心化 b₁）</text>`;
-    g+=`<text x="${M.l+12}" y="${M.t+50}" font-size="17" font-weight="800" fill="#4B32B8">紫實線：W = 平均 ${fmt(S.mw,2)} 次的斜率 ${fmt(S.cen.b[1],2)}（中心化 b₁）</text>`;
-    g+=`<text x="${X(S.mx)+6}" y="${H-M.b-10}" font-size="14" fill="#555B7A">X 的平均 ${fmt(S.mx,1)}</text>`;}
+    if(s>=2){g+=`<text x="${M.l+12}" y="${M.t+50}" font-size="17" font-weight="800" fill="#4B32B8">紫實線：W = 平均 ${fmt(S.mw,2)} 次的斜率 ${fmt(S.cen.b[1],2)}（中心化 b₁）</text>`;
+      g+=`<text x="${X(S.mx)+6}" y="${M.t+80}" font-size="15" fill="#555B7A">X 的平均 ${fmt(S.mx,1)}</text>`;}}
+  g+=legendW();
   layer.innerHTML=g;
 }
 
@@ -853,9 +1177,12 @@ const reduceMo=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)')
 function goView(name){const T=name==='obl'?{...VIEW_OBL}:name==='front'?{th:0,ph:0.02}:name==='side'?{th:-Math.PI/2,ph:0.02}:{th:0,ph:Math.PI/2-0.02};
   cancelAnimationFrame(V3.anim);V3.mode=name;const t0=performance.now(),a={th:V3.th,ph:V3.ph};let dth=T.th-a.th;dth=((dth+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
   if(reduceMo){V3.th=a.th+dth;V3.ph=T.ph;render();return;}
-  const step=now=>{const k=Math.min(1,(now-t0)/650),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;V3.th=a.th+dth*e;V3.ph=a.ph+(T.ph-a.ph)*e;render();if(k<1)V3.anim=requestAnimationFrame(step);};V3.anim=requestAnimationFrame(step);}
+  const step=now=>{const k=Math.min(1,(now-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;V3.th=a.th+dth*e;V3.ph=a.ph+(T.ph-a.ph)*e;render();if(k<1)V3.anim=requestAnimationFrame(step);};V3.anim=requestAnimationFrame(step);}
+let morphAnim=null;
+function playMorph(){cancelAnimationFrame(morphAnim);if(reduceMo){st.morph=1;render();return;}st.morph=0;render();const t0=performance.now()+350;
+  const step=now=>{const k=clamp((now-t0)/1400,0,1);st.morph=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;render();if(k<1&&st.view==='3D')morphAnim=requestAnimationFrame(step);};morphAnim=requestAnimationFrame(step);}
 function draw3D(S){
-  const a=st.dBx,b=st.dBw,c=st.dBy;let g='',lab='';const sp=Math.sin(V3.ph),cp=Math.cos(V3.ph),cth=Math.cos(V3.th),sth=Math.sin(V3.th);
+  const a=st.dBx,b=st.dBw,c=st.dBy,s=st.s;let g='',lab='';const sp=Math.sin(V3.ph),cp=Math.cos(V3.ph),cth=Math.cos(V3.th),sth=Math.sin(V3.th);
   const F=[[a.x0,b.x0],[a.x1,b.x0],[a.x1,b.x1],[a.x0,b.x1]].map(([u,v])=>P(u,v,c.x0));
   g+=`<polygon points="${F.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ')}" fill="#FBFAFF" stroke="#BDB3EE" stroke-width="1.5"/>`;
   for(let v=Math.ceil(a.x0/a.s)*a.s;v<=a.x1+1e-9;v+=a.s){const p=P(v,b.x0,c.x0),q=P(v,b.x1,c.x0);g+=`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" stroke="#E6E1F7"/>`;}
@@ -864,7 +1191,7 @@ function draw3D(S){
   const wEdge=P((a.x0+a.x1)/2,b.x0,c.x0).d<=P((a.x0+a.x1)/2,b.x1,c.x0).d?b.x0:b.x1,xEdge=P(a.x0,(b.x0+b.x1)/2,c.x0).d<=P(a.x1,(b.x0+b.x1)/2,c.x0).d?a.x0:a.x1;
   const ow=(wEdge===b.x0?-1:1)*(b.x1-b.x0),ox=(xEdge===a.x0?-1:1)*(a.x1-a.x0),k=1/Math.max(.35,Math.abs(sp));
   if(showX){for(let v=Math.ceil(a.x0/a.s)*a.s;v<=a.x1+1e-9;v+=a.s){const p=P(v,wEdge+ow*0.06*k,c.x0);lab+=`<text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="15" fill="#7C819C">${+v.toFixed(4)}</text>`;}
-    const p=P((a.x0+a.x1)/2,wEdge+ow*0.17*k,c.x0);lab+=`<text x="${p.x}" y="${p.y+8}" text-anchor="middle" font-size="16" font-weight="700" fill="#555B7A">外送延遲（分）</text>`;}
+    const p=P((a.x0+a.x1)/2,wEdge+ow*0.17*k,c.x0);lab+=`<text x="${p.x}" y="${p.y+8+(Math.abs(sp)<.15?30:0)}" text-anchor="middle" font-size="16" font-weight="700" fill="#555B7A">外送延遲（分）</text>`;}
   if(showW){for(let v=Math.ceil(b.x0/b.s)*b.s;v<=b.x1+1e-9;v+=b.s){const p=P(xEdge+ox*0.06*k,v,c.x0);lab+=`<text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-size="15" fill="#7C819C">${+v.toFixed(4)}</text>`;}
     const p=P(xEdge+ox*0.2*k,(b.x0+b.x1)/2,c.x0);lab+=`<text x="${p.x}" y="${p.y+8}" text-anchor="middle" font-size="16" font-weight="700" fill="#555B7A">每月訂購次數</text>`;}
   if(Math.abs(cp)>0.15){const cs=[[a.x0,b.x0],[a.x1,b.x0],[a.x1,b.x1],[a.x0,b.x1]];let best=cs[0],bx=1e9;for(const q of cs){const p=P(q[0],q[1],c.x0);if(p.x-p.d*40<bx){bx=p.x-p.d*40;best=q;}}
@@ -872,27 +1199,31 @@ function draw3D(S){
     for(let v=Math.ceil(c.x0/c.s)*c.s;v<=c.x1+1e-9;v+=c.s){const p=P(best[0],best[1],v);lab+=`<text x="${p.x-9}" y="${p.y+5}" text-anchor="end" font-size="15" fill="#7C819C">${v}</text>`;}
     lab+=`<text x="${z1.x}" y="${z1.y-12}" text-anchor="middle" font-size="16" font-weight="700" fill="#555B7A">滿意度</text>`;}
   if(!S.ok){layer3.innerHTML=g+lab;return;}
-  const r=S.raw.b,yh=(x,w)=>r[0]+r[1]*x+r[2]*w+r[3]*x*w;
+  /* s=1：只有主效果（平面）；s=2：由平面扭成交互作用；s=3：交互作用 */
+  const r=S.raw.b,ad=S.add.b,m=s===1?0:(s===2?st.morph:1);
+  const yh=(x,w)=>(1-m)*(ad[0]+ad[1]*(x-S.mx)+ad[2]*(w-S.mw))+m*(r[0]+r[1]*x+r[2]*w+r[3]*x*w);
   const inR=v=>v>=c.x0-1e-9&&v<=c.x1+1e-9;
   const curve=(fn,N=40)=>{let d='',pen=false;for(let i=0;i<=N;i++){const [x,w]=fn(i/N),z=yh(x,w);if(inR(z)){const q=P(x,w,z);d+=(pen?'L':'M')+q.x.toFixed(1)+' '+q.y.toFixed(1);pen=true;}else pen=false;}return d;};
   let mesh='';
-  for(let v=Math.ceil(b.x0/b.s)*b.s;v<=b.x1+1e-9;v+=b.s)mesh+=`<path d="${curve(t=>[a.x0+(a.x1-a.x0)*t,v])}" fill="none" stroke="#6C4BEF" stroke-width="1.6" stroke-opacity=".55"/>`;
-  for(let v=Math.ceil(a.x0/a.s)*a.s;v<=a.x1+1e-9;v+=a.s)mesh+=`<path d="${curve(t=>[v,b.x0+(b.x1-b.x0)*t])}" fill="none" stroke="#6C4BEF" stroke-width="1.2" stroke-opacity=".35"/>`;
-  mesh+=`<path d="${curve(t=>[a.x0+(a.x1-a.x0)*t,st.Wsel])}" fill="none" stroke="#D61FA3" stroke-width="4"/>`;
-  const items=[];
-  for(const p of st.B){const q=P(p.x,p.w,p.y),qh=P(p.x,p.w,clamp(yh(p.x,p.w),c.x0,c.x1));items.push({d:q.d,s:`<line x1="${q.x}" y1="${q.y}" x2="${qh.x}" y2="${qh.y}" stroke="#D61FA3" stroke-width="1.4" stroke-opacity=".6"/><circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5.5" fill="${wColor(p.w)}" stroke="#0A1045" stroke-width="1"/>`});}
+  if(s===3){for(let v=S.wmin;v<=S.wmax;v++)if(v!==st.Wsel)mesh+=`<path d="${curve(t=>[a.x0+(a.x1-a.x0)*t,v])}" fill="none" stroke="${wColor(v)}" stroke-width="2.6"/>`;
+    mesh+=`<path d="${curve(t=>[a.x0+(a.x1-a.x0)*t,st.Wsel])}" fill="none" stroke="#D61FA3" stroke-width="5"/>`;}
+  else{for(let v=Math.ceil(b.x0/b.s)*b.s;v<=b.x1+1e-9;v+=b.s)mesh+=`<path d="${curve(t=>[a.x0+(a.x1-a.x0)*t,v])}" fill="none" stroke="#6C4BEF" stroke-width="2.2" stroke-opacity=".75"/>`;
+    for(let v=Math.ceil(a.x0/a.s)*a.s;v<=a.x1+1e-9;v+=a.s)mesh+=`<path d="${curve(t=>[v,b.x0+(b.x1-b.x0)*t])}" fill="none" stroke="#6C4BEF" stroke-width="1.2" stroke-opacity=".35"/>`;}
+  const items=[],op=s===3?.25:.9;
+  for(const p of st.B){const q=P(p.x,p.w,p.y);items.push({d:q.d,s:`<circle cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="5" fill="${wColor(p.w)}" fill-opacity="${op}" stroke="#0A1045" stroke-opacity="${op}" stroke-width="1"/>`});}
   items.sort((u,v)=>v.d-u.d);
-  g+=mesh+items.map(i=>i.s).join('');
-  const qs=P(a.x1,st.Wsel,clamp(yh(a.x1,st.Wsel),c.x0,c.x1));
-  lab+=`<text x="${qs.x+8}" y="${qs.y}" font-size="16" font-weight="800" fill="#A3127B">W = ${st.Wsel}</text>`;
-  lab+=`<text x="340" y="30" text-anchor="middle" font-size="16" fill="#555B7A">紫色網格：模型預測面（有交互作用時會扭曲）；桃紅線：你選的 W</text>`;
+  g+=items.map(i=>i.s).join('')+mesh;
+  if(s===3){const qs=P(a.x1,st.Wsel,clamp(yh(a.x1,st.Wsel),c.x0,c.x1));lab+=`<text x="${qs.x+8}" y="${qs.y}" font-size="16" font-weight="800" fill="#A3127B">W = ${st.Wsel}</text>`;}
+  const ttl=s===1?'只有主效果：預測面是一塊平板':(s===2?(m<.99?'加入 X × W……':'加入 X × W：平面扭曲了'):'每條線＝一個 W 值的切片（顏色愈深＝訂得愈多）');
+  lab+=`<text x="340" y="30" text-anchor="middle" font-size="18" font-weight="800" fill="#0A1045">${ttl}</text>`;
   layer3.innerHTML=g+lab;
 }
 
-/* ================= 第 6 頁：檢定力模擬 ================= */
+/* ================= 第 8 章 ================= */
 function mulberry(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){return ()=>{let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};}
 function runSim(){
-  const r=mulberry(st.simSeed*9973+7),gs=()=>{let u=0;while(u===0)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+  const gs=gauss(mulberry(st.simSeed*9973+7));
   const [b0,b1,b2]=PRE['B:normal'],b3=st.simB3,NS=[30,60,120,240],R=400,out=[];
   for(const n of NS){let pm=0,pi=0,wrong=0;
     for(let k=0;k<R;k++){const x=[],w=[],y=[];for(let i=0;i<n;i++){const xi=12+7*gs(),wi=8+4*gs();x.push(xi);w.push(wi);y.push(b0+b1*xi+b2*wi+b3*xi*wi+6*gs());}
@@ -901,93 +1232,162 @@ function runSim(){
     out.push({n,pm:pm/R,pi:pi/R,wrong:wrong/R});}
   st.sim=out;st.simSeed++;
 }
+/* 第 6 章第 2 步：連續 vs. 中位數切組的檢定力（n = 60，400 次，固定種子） */
+function runSplitSim(){
+  const gs=gauss(mulberry(20261201));const [b0,b1,b2,b3]=PRE['B:normal'],n=60,R=400;let pc=0,ps=0;
+  for(let k=0;k<R;k++){const x=[],w=[],y=[];for(let i=0;i<n;i++){const xi=12+7*gs(),wi=8+4*gs();x.push(xi);w.push(wi);y.push(b0+b1*xi+b2*wi+b3*xi*wi+6*gs());}
+    const mx=mean(x),mw=mean(w),xc=x.map(v=>v-mx),wc=w.map(v=>v-mw),m=ols(y,[xc,wc,xc.map((v,i)=>v*wc[i])]);
+    const med=median(w),D=w.map(v=>v>med?1:0),f=ols(y,[xc,D,xc.map((v,i)=>v*D[i])]);
+    if(m.ok&&m.p[3]<.05&&m.b[3]>0)pc++;if(f.ok&&f.p[3]<.05&&f.b[3]>0)ps++;}
+  st.splitSim={n,R,pc:pc/R,ps:ps/R};
+}
 function drawSim(){
   let g='';const box={l:90,r:650,t:60,b:400};
   g+=`<text x="40" y="34" font-size="18" font-weight="800" fill="#555B7A">檢定力：重複抽樣 400 次，有多少次 p &lt; .05（且方向正確）</text>`;
-  if(!st.sim){g+=`<text x="340" y="240" text-anchor="middle" font-size="20" fill="#7C819C">按右邊的「▶ 模擬」開始</text>`;layer.innerHTML=g;return;}
+  if(!st.sim){layer.innerHTML=g;return;}
   const Y=v=>box.b-v*(box.b-box.t);
-  for(let v=0;v<=1.0001;v+=.2){g+=`<line x1="${box.l}" x2="${box.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ECE9F7"/><text x="${box.l-8}" y="${Y(v)+5}" text-anchor="end" font-size="14" fill="#7C819C">${Math.round(v*100)}%</text>`;}
+  for(let v=0;v<=1.0001;v+=.2){g+=`<line x1="${box.l}" x2="${box.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ECE9F7"/><text x="${box.l-8}" y="${Y(v)+5}" text-anchor="end" font-size="15" fill="#7C819C">${Math.round(v*100)}%</text>`;}
   g+=`<line x1="${box.l}" x2="${box.r}" y1="${Y(.8)}" y2="${Y(.8)}" stroke="#555B7A" stroke-dasharray="6 5"/>`;
   const gw=(box.r-box.l)/st.sim.length,bw=gw*0.3;
   st.sim.forEach((s,i)=>{const cx=box.l+gw*(i+.5);
-    g+=`<rect x="${cx-bw-3}" y="${Y(s.pm)}" width="${bw}" height="${box.b-Y(s.pm)}" rx="4" fill="#6C4BEF"/><text x="${cx-bw/2-3}" y="${Y(s.pm)-6}" text-anchor="middle" font-size="15" font-weight="800" fill="#4B32B8">${Math.round(s.pm*100)}%</text>`;
-    g+=`<rect x="${cx+3}" y="${Y(s.pi)}" width="${bw}" height="${box.b-Y(s.pi)}" rx="4" fill="#D61FA3"/><text x="${cx+bw/2+3}" y="${Y(s.pi)-6}" text-anchor="middle" font-size="15" font-weight="800" fill="#A3127B">${Math.round(s.pi*100)}%</text>`;
+    g+=`<rect x="${cx-bw-3}" y="${Y(s.pm)}" width="${bw}" height="${box.b-Y(s.pm)}" rx="4" fill="#6C4BEF"/><text x="${cx-bw/2-3}" y="${Y(s.pm)-6}" text-anchor="middle" font-size="16" font-weight="800" fill="#4B32B8">${Math.round(s.pm*100)}%</text>`;
+    g+=`<rect x="${cx+3}" y="${Y(s.pi)}" width="${bw}" height="${box.b-Y(s.pi)}" rx="4" fill="#D61FA3"/><text x="${cx+bw/2+3}" y="${Y(s.pi)-6}" text-anchor="middle" font-size="16" font-weight="800" fill="#A3127B">${Math.round(s.pi*100)}%</text>`;
     g+=`<text x="${cx}" y="${box.b+22}" text-anchor="middle" font-size="16" font-weight="700" fill="#0A1045">n = ${s.n}</text>`;});
   g+=`<line x1="${box.l}" x2="${box.r}" y1="${box.b}" y2="${box.b}" stroke="#A9A5C8"/>`;
   g+=`<g transform="translate(${box.l+10} ${box.b+36})"><rect width="14" height="14" fill="#6C4BEF"/><text x="20" y="13" font-size="15">主效果（延遲，平均訂購次數時）</text><rect x="270" width="14" height="14" fill="#D61FA3"/><text x="290" y="13" font-size="15">交互作用 b₃</text><line x1="410" x2="440" y1="7" y2="7" stroke="#555B7A" stroke-dasharray="6 5"/><text x="446" y="13" font-size="15">常見目標 80%</text></g>`;
   layer.innerHTML=g;
 }
+function drawPath(){
+  const t=(x,y,s,c='#0A1045',fs=20,w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${c}">${s}</text>`;
+  const box=(x,y,s,sub,c)=>`<rect x="${x-56}" y="${y-30}" width="112" height="60" rx="12" fill="#fff" stroke="${c}" stroke-width="3"/>`+t(x,y+2,s,c,24,900)+t(x,y+22,sub,'#555B7A',13,500);
+  const ar=(x1,y1,x2,y2,c,wd=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=13;return `<line x1="${x1}" y1="${y1}" x2="${x2-h*.6*Math.cos(a)}" y2="${y2-h*.6*Math.sin(a)}" stroke="${c}" stroke-width="${wd}"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)}L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)}Z" fill="${c}"/>`;};
+  let g=`<line x1="340" x2="340" y1="40" y2="440" stroke="#DDD8F5" stroke-width="2"/>`;
+  g+=t(170,48,'調節（moderation）','#4B32B8',22,900)+t(510,48,'中介（mediation）','#A3127B',22,900);
+  g+=box(70,300,'X','延遲','#0A1045')+box(270,300,'Y','滿意度','#0A1045')+box(170,150,'W','訂購次數','#6C4BEF')+ar(126,300,212,300,'#0A1045')+ar(170,180,170,292,'#6C4BEF',4);
+  g+=t(170,380,'W 改變箭頭的強度','#555B7A',17,700)+t(170,404,'檢定：交互作用項 b₃','#4B32B8',17,800);
+  g+=box(410,300,'X','延遲','#0A1045')+box(610,300,'Y','滿意度','#0A1045')+box(510,150,'M','焦慮感','#D61FA3')+ar(440,270,488,182,'#D61FA3',4)+ar(532,182,580,270,'#D61FA3',4)+ar(466,300,552,300,'#0A1045');
+  g+=t(510,380,'X 透過 M 影響 Y','#555B7A',17,700)+t(510,404,'檢定：間接效果 a × b','#A3127B',17,800);
+  g+=t(460,232,'a','#A3127B',18,900)+t(562,232,'b','#A3127B',18,900);
+  layer.innerHTML=g;
+}
+function drawForest(){
+  const S=anaB(st.trap?st.T:st.B);if(!S.ok){layer.innerHTML='';return;}
+  const L=S.slope(S.mw-S.sw),Hh=S.slope(S.mw+S.sw),D=S.diff;
+  const rows=[[`低訂購（−1SD，${fmt(L.W,1)} 次）的斜率`,L,'#D61FA3'],[`高訂購（+1SD，${fmt(Hh.W,1)} 次）的斜率`,Hh,'#6C4BEF'],['兩條斜率的差（＝ 2SD × b₃）',D,'#0A1045']];
+  const lo=Math.min(0,...rows.map(r=>r[1].lo)),hi=Math.max(0,...rows.map(r=>r[1].hi)),dx=niceDom([lo,hi],{pad:.08});
+  const box={l:80,r:640},X=v=>box.l+(v-dx.x0)/(dx.x1-dx.x0)*(box.r-box.l);
+  let g=`<text x="40" y="34" font-size="18" font-weight="800" fill="#555B7A">${st.trap?'陷阱資料':'目前資料'}：估計值與 95% 信賴區間</text>`;
+  for(let v=Math.ceil(dx.x0/dx.s)*dx.s;v<=dx.x1+1e-9;v+=dx.s){const vv=+v.toFixed(6);g+=`<line x1="${X(vv)}" x2="${X(vv)}" y1="60" y2="400" stroke="#F0EDF9"/><text x="${X(vv)}" y="424" text-anchor="middle" font-size="15" fill="#7C819C">${fmtTick(vv)}</text>`;}
+  g+=`<line x1="${X(0)}" x2="${X(0)}" y1="60" y2="400" stroke="#D61FA3" stroke-width="2.5"/><text x="${X(0)+6}" y="76" font-size="15" font-weight="700" fill="#A3127B">0</text>`;
+  g+=`<line x1="${box.l}" x2="${box.r}" y1="296" y2="296" stroke="#A9A5C8" stroke-dasharray="5 4"/>`;
+  rows.forEach(([nm,q,c],i)=>{const y=i<2?130+i*100:350;const sig=q.p<.05;
+    g+=`<text x="${box.l}" y="${y-26}" font-size="17" font-weight="800" fill="#0A1045">${nm}</text>`;
+    g+=`<line x1="${X(q.lo)}" x2="${X(q.hi)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${X(q.b)}" cy="${y}" r="9" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+    const tx=`${fmt(q.b,2)}，${peq(q.p)}　${sig?'顯著':'不顯著'}`;g+=`<rect x="${box.r-236}" y="${y-44}" width="236" height="30" rx="15" fill="${i===2?'#F9E900':'#fff'}" stroke="${i===2?'none':'#DDD8F5'}"/><text class="nostroke" x="${box.r-118}" y="${y-23}" text-anchor="middle" font-size="16" font-weight="900" fill="#0A1045">${tx}</text>`;});
+  g+=`<text x="${(box.l+box.r)/2}" y="452" text-anchor="middle" font-size="16" fill="#555B7A">延遲每多 1 分鐘，滿意度改變幾分</text>`;
+  layer.innerHTML=g;
+}
+function drawCurve(){
+  setMap(st.dCx,st.dCy);const {X,Y}=MAP;let g=axes('外送延遲 X（分鐘）','滿意度 Y（分）');
+  const C=anaC(st.C),r=C.lin.b,dW={x0:Math.min(...st.C.map(p=>p.w)),x1:Math.max(...st.C.map(p=>p.w))};let lab=[];
+  g+='<g clip-path="url(#plotClip)">';
+  let d='';for(let i=0;i<=60;i++){const x=st.dCx.x0+(st.dCx.x1-st.dCx.x0)*i/60;d+=(i?'L':'M')+X(x).toFixed(1)+' '+Y(curveY(x)).toFixed(1);}
+  g+=`<path d="${d}" fill="none" stroke="#555B7A" stroke-width="3.5" stroke-dasharray="10 7"/>`;
+  [[C.mw-C.sw,'#BDB0F7','−1SD'],[C.mw,'#6C4BEF','平均'],[C.mw+C.sw,'#2E1C86','+1SD']].forEach(([Wv,c,nm])=>{const l=clipLine(r[0]+r[2]*Wv,r[1]+r[3]*Wv,c,3.6);if(l){g+=l.s;lab.push({y:l.end[1],t:`${nm} 斜率 ${fmt(r[1]+r[3]*Wv,2)}`,c:c==='#BDB0F7'?'#7C6BD6':c});}});
+  g+='</g>';
+  for(const p of st.C)g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${wColorD(p.w,dW)}" stroke="#0A1045" stroke-width="1" fill-opacity=".55" stroke-opacity=".55"/>`;
+  g+=labelStack(lab,W-M.r-6,'end',M.t+64);
+  g+=`<text x="${X(3)}" y="${Y(curveY(3))-14}" font-size="16" font-weight="800" fill="#555B7A">灰虛線：真正的關係（沒有調節）</text>`;
+  g+=pill('直線模型：熟客「看起來」比較寬容',350);
+  g+=legendW();
+  layer.innerHTML=g;
+}
 
 /* ================= 側欄 ================= */
 function statbar(SA,SB){
-  const t=st.tab;let h='';
-  if(t<=3){h=`<span><span class="lbl">訂單數 n</span><span class="big">${SA.n}</span></span>`;
-    if(SA.ok&&(t>1||st.revealed))h+=`<span><span class="lbl">會員斜率</span><span class="big c-blue">${fmt(SA.r1.b[1],2)}</span></span><span><span class="lbl">非會員斜率</span><span class="big c-coral">${fmt(SA.r0.b[1],2)}</span></span>`+(t===3?`<span><span class="lbl">b₃</span><span class="big">${fmt(SA.f.b[3],2)}，${peq(SA.f.p[3])}</span></span>`:'');
-    h+=`<span><span class="lbl">資料</span><span class="big" style="font-size:.95em">${PNAME[st.preA]}</span></span>`;}
-  else if(t<=5||t===7){h=`<span><span class="lbl">訂單數 n</span><span class="big">${SB.n}</span></span>`;
-    if(SB.ok){const s=SB.slope(st.Wsel);
-      if(t===4)h+=`<span><span class="lbl">W = ${st.Wsel} 次的簡單斜率</span><span class="big c-coral">${fmt(s.b,2)}</span></span><span><span class="lbl">b₃</span><span class="big">${fmt(SB.raw.b[3],3)}，${peq(SB.raw.p[3])}</span></span>`;
-      else h+=`<span class="lineeq">ŷ = ${fmt(SB.cen.b[0],1)}${sgn(SB.cen.b[1])}${fmt(Math.abs(SB.cen.b[1]),2)}X<sub>c</sub>${sgn(SB.cen.b[2])}${fmt(Math.abs(SB.cen.b[2]),2)}W<sub>c</sub>${sgn(SB.cen.b[3])}${fmt(Math.abs(SB.cen.b[3]),3)}X<sub>c</sub>W<sub>c</sub></span>`;}
-    h+=`<span><span class="lbl">資料</span><span class="big" style="font-size:.95em">${PNAME[st.preB]}</span></span>`;}
-  else if(t===6){h=`<span><span class="lbl">模擬設定</span><span class="big" style="font-size:1em">b₁ = −1.40、b₃ = ${fmt(st.simB3,2)}、誤差標準差 6</span></span>`;}
+  const v=st.view;let h='';const big=(l,x,c='')=>`<span><span class="lbl">${l}</span><span class="big ${c}">${x}</span></span>`;
+  if(v==='A'){h=big('訂單數 n',SA.n);
+    if(SA.ok&&!(st.ch===1&&st.s===1))h+=big('會員斜率',fmt(SA.r1.b[1],2),'c-blue')+big('非會員斜率',fmt(SA.r0.b[1],2),'c-coral')+(st.ch===3&&st.s>1?big('b₃',`${fmt(SA.f.b[3],2)}，${peq(SA.f.p[3])}`):'');
+    h+=big('資料',`<span style="font-size:.95em">${PNAME[st.preA]}</span>`);}
+  else if(v==='B'||v==='JN'||v==='3D'||v==='SPLIT'){h=big('訂單數 n',SB.n);
+    if(SB.ok){const s=SB.slope(st.Wsel);if(v!=='SPLIT')h+=big(`W = ${st.Wsel} 次的簡單斜率`,fmt(s.b,2),'c-coral');h+=big('b₃',`${fmt(SB.raw.b[3],3)}，${peq(SB.raw.p[3])}`);}
+    h+=big('資料',`<span style="font-size:.95em">${PNAME[st.preB]}</span>`);}
+  else if(v==='CEN'||v==='APA'){h=big('訂單數 n',SB.n);
+    if(SB.ok)h+=`<span class="lineeq">ŷ = ${fmt(SB.cen.b[0],1)}${sgn(SB.cen.b[1])}${fmt(Math.abs(SB.cen.b[1]),2)}X<sub>c</sub>${sgn(SB.cen.b[2])}${fmt(Math.abs(SB.cen.b[2]),2)}W<sub>c</sub>${sgn(SB.cen.b[3])}${fmt(Math.abs(SB.cen.b[3]),3)}X<sub>c</sub>W<sub>c</sub></span>`;
+    h+=big('資料',`<span style="font-size:.95em">${PNAME[st.preB]}</span>`);}
+  else if(v==='TYPES')h=big('左','會員／非會員（名目）')+big('右','每月訂購次數（連續）');
+  else if(v==='SIM')h=big('模擬設定',`<span style="font-size:.9em">b₁ = −1.40、b₃ = ${fmt(st.simB3,2)}、誤差標準差 6</span>`);
+  else if(v==='PATH')h=big('第三個變數','W 改變強度 ／ M 傳遞效果');
+  else if(v==='FOREST')h=big('資料',st.trap?'陷阱資料（示範）':PNAME[st.preB]);
+  else if(v==='CURVE'){const C=anaC(st.C);h=big('資料','曲線資料（示範，n = 60）')+big('延遲 × 訂購次數 r',noLead(fmt(C.r,2)));}
   $('statbar').innerHTML=h;
 }
 function coefRows(m,names){return names.map((nm,j)=>{const sig=m.p[j]<.05;return `<tr><td>${nm}</td><td>${fmt(m.b[j],3)}</td><td>${fmt(m.se[j],3)}</td><td>${fmt(m.t[j],2)}</td><td class="${sig?'sigc':'nsc'}">${pfmt(m.p[j])}</td></tr>`;}).join('');}
 function updatePanels(SA,SB){
   statbar(SA,SB);rebuildTables();
+  const fm=v=>`${v<0?'少':'多'} ${fmt(Math.abs(v),1)} 分`;
+  $('g11m').textContent=fm(10*st.guess[1]);$('g11n').textContent=fm(10*st.guess[0]);
   if(SA.ok){
-    $('r1m').textContent=fmt(SA.r1.b[1],2)+' 分';$('r1n').textContent=fmt(SA.r0.b[1],2)+' 分';
+    $('r12m').textContent=fm(10*SA.r1.b[1]);$('r12n').textContent=fm(10*SA.r0.b[1]);
+    $('r12mg').textContent=`你猜：${fm(10*st.guess[1])}`;$('r12ng').textContent=`你猜：${fm(10*st.guess[0])}`;
+    $('k21').innerHTML=`不分組的斜率：${fmt(SA.pool.b[1],2)}`;$('k21b').innerHTML=`介於會員（${fmt(SA.r1.b[1],2)}）和非會員（${fmt(SA.r0.b[1],2)}）之間`;
     $('s2m').textContent=fmt(SA.r1.b[1],3);$('s2n').textContent=fmt(SA.r0.b[1],3);$('s2d').textContent=fmt(SA.r1.b[1]-SA.r0.b[1],3);
     $('s2mi').textContent=`ŷ = ${fmt(SA.r1.b[0],1)}${sgn(SA.r1.b[1])}${fmt(Math.abs(SA.r1.b[1]),2)}X`;$('s2ni').textContent=`ŷ = ${fmt(SA.r0.b[0],1)}${sgn(SA.r0.b[1])}${fmt(Math.abs(SA.r0.b[1]),2)}X`;
-    $('pooledTxt').textContent=$('showPooled').checked?`不分組的斜率是 ${fmt(SA.pool.b[1],2)}，介於兩群之間。`:'';
+    $('k23').innerHTML=`斜率差：${fmt(SA.r1.b[1]-SA.r0.b[1],2)}`+(Math.abs(SA.r1.b[1]-SA.r0.b[1])<.15?'（幾乎平行）':'');
+    const hi=xwPick();$('xwTab').innerHTML=`<thead><tr><th>訂單</th><th>延遲 X</th><th>會員 W</th><th>X × W</th></tr></thead><tbody>${hi.map(p=>`<tr><td style="color:${p.m?'#4B32B8':'#A3127B'};font-weight:700">${p.m?'會員':'非會員'}</td><td>${fmt(p.x,0)}</td><td>${p.m}</td><td><b>${fmt(p.x*p.m,0)}</b></td></tr>`).join('')}</tbody>`;
     const f=SA.f.b;
     $('eq3').innerHTML=`ŷ = ${fmt(f[0],2)}${sgn(f[1])}${fmt(Math.abs(f[1]),3)}X${sgn(f[2])}${fmt(Math.abs(f[2]),3)}W${sgn(f[3])}${fmt(Math.abs(f[3]),3)}XW`;
     $('sub3').innerHTML=`<thead><tr><th>代入</th><th>截距</th><th>斜率</th></tr></thead><tbody>
-      <tr><td style="color:#A3127B;font-weight:700">非會員 W = 0</td><td>b₀ = ${fmt(f[0],2)}</td><td>b₁ = ${fmt(f[1],3)}</td></tr>
-      <tr><td style="color:#4B32B8;font-weight:700">會員 W = 1</td><td>b₀ + b₂ = ${fmt(f[0]+f[2],2)}</td><td>b₁ + b₃ = ${fmt(f[1]+f[3],3)}</td></tr></tbody>`;
+      <tr><td style="color:#A3127B;font-weight:700">非會員 W = 0</td><td>b₀ = ${fmt(f[0],2)}</td><td>b₁ = ${fmt(f[1],2)}</td></tr>
+      <tr><td style="color:#4B32B8;font-weight:700">會員 W = 1</td><td>b₀ + b₂ = ${fmt(f[0]+f[2],2)}</td><td>b₁ + b₃ = ${fmt(f[1]+f[3],2)}</td></tr></tbody>`;
+    $('k32').innerHTML=`b₃ = ${fmt(f[3],2)} ＝ 斜率差`;
     $('coef3').innerHTML=`<thead><tr><th></th><th><i>B</i></th><th><i>SE</i></th><th><i>t</i>(${SA.f.dfE})</th><th><i>p</i></th></tr></thead><tbody>${coefRows(SA.f,['截距 b₀','延遲 X（b₁）','會員 W（b₂）','X × W（b₃）'])}</tbody>`;
-    $('b3Txt').innerHTML=SA.f.p[3]<.05?`b₃ = ${fmt(f[3],3)}，<i>t</i>(${SA.f.dfE}) = ${fmt(SA.f.t[3],2)}，${peq(SA.f.p[3])}：兩條線的斜率<strong>顯著不同</strong>，會員身分調節了延遲對滿意度的影響。`:`b₃ = ${fmt(f[3],3)}，${peq(SA.f.p[3])}：斜率差異不顯著，沒有證據顯示會員身分有調節效果。`;
-    $('dR2A').innerHTML=`沒有交互作用項的 <i>R</i>² = ${noLead(fmt(SA.add.R2,3))}，加入後 = ${noLead(fmt(SA.f.R2,3))}，Δ<i>R</i>² = ${noLead(fmt(SA.dR2,3))}，<i>F</i>(1, ${SA.f.dfE}) = ${fmt(SA.Fch,2)}，${peq(SA.pch)}。只加一項時，這個 <i>F</i> 剛好等於 b₃ 的 <i>t</i>²（${fmt(SA.f.t[3]**2,2)}）。`;
+    $('b3Txt').innerHTML=SA.f.p[3]<.05?`b₃ = ${fmt(f[3],3)}，<i>t</i>(${SA.f.dfE}) = ${fmt(SA.f.t[3],2)}，${peqi(SA.f.p[3])}：兩條線的斜率<strong>顯著不同</strong>，會員身分調節了延遲對滿意度的影響。`:`b₃ = ${fmt(f[3],3)}，${peqi(SA.f.p[3])}：斜率差異不顯著，沒有證據顯示會員身分有調節效果。`;
+    $('k33').innerHTML=`Δ<i>R</i>² = ${noLead(fmt(SA.dR2,3))}`;
+    $('k33b').innerHTML=`虛線（沒有 XW）${noLead(fmt(SA.add.R2,3))} → 實線（加入 XW）${noLead(fmt(SA.f.R2,3))}`;
+    $('hierA').innerHTML=`<thead><tr><th>步驟</th><th>放入</th><th><i>R</i>²</th><th>Δ<i>R</i>²</th></tr></thead><tbody><tr><td>第 1 步</td><td>X、W</td><td>${noLead(fmt(SA.add.R2,3))}</td><td>—</td></tr><tr><td>第 2 步</td><td>＋ X × W</td><td>${noLead(fmt(SA.f.R2,3))}</td><td class="hl">${noLead(fmt(SA.dR2,3))}</td></tr></tbody>`;
+    $('k34').innerHTML=`<i>F</i>(1, ${SA.f.dfE}) = ${fmt(SA.Fch,2)}，${peqi(SA.pch)}<br>b₃ 的 <i>t</i> = ${fmt(SA.f.t[3],2)}，<i>t</i>² = ${fmt(SA.f.t[3]**2,2)}`;
   }
   if(SB.ok){
     const s=SB.slope(st.Wsel);$('wOut').textContent=st.Wsel+' 次';
-    $('ss4').innerHTML=`每月訂 ${st.Wsel} 次的顧客：延遲每多 1 分鐘，滿意度平均${s.b<0?'降低':'提高'} <span class="c-coral">${fmt(Math.abs(s.b),2)}</span> 分<br><span style="font-weight:400">簡單斜率 = ${fmt(SB.raw.b[1],3)} + ${fmt(SB.raw.b[3],3)} × ${st.Wsel} = ${fmt(s.b,3)}，<i>SE</i> = ${fmt(s.se,3)}，<i>t</i>(${SB.raw.dfE}) = ${fmt(s.t,2)}，${peq(s.p)}${s.p<.05?'':'（不顯著）'}</span>`;
-    const rows=[[SB.mw-SB.sw,'−1SD'],[SB.mw,'平均'],[SB.mw+SB.sw,'+1SD']].map(([Wv,nm])=>{const q=SB.slope(Wv);return `<tr><td>${nm}（${fmt(Wv,2)} 次）</td><td>${fmt(q.b,3)}</td><td>${fmt(q.se,3)}</td><td>${fmt(q.t,2)}</td><td class="${q.p<.05?'sigc':'nsc'}">${pfmt(q.p)}</td></tr>`;}).join('');
-    $('ssTable').innerHTML=`<thead><tr><th>W</th><th>簡單斜率</th><th><i>SE</i></th><th><i>t</i></th><th><i>p</i></th></tr></thead><tbody>${rows}</tbody>`;
-    drawJN(SB);
-    // 5
+    $('k41').innerHTML=`W = ${st.Wsel} 次：斜率 ${fmt(s.b,2)}`;
+    $('ss4').innerHTML=`簡單斜率 = ${fmt(SB.raw.b[1],3)} + ${fmt(SB.raw.b[3],3)} × ${st.Wsel} = ${fmt(s.b,3)}`;
+    const rows=[[SB.mw-SB.sw,'−1SD'],[SB.mw,'平均'],[SB.mw+SB.sw,'+1SD']].map(([Wv,nm])=>{const q=SB.slope(Wv);return `<tr><td>${nm}（${fmt(Wv,1)} 次）</td><td><b>${fmt(q.b,2)}</b></td><td>晚 10 分鐘${q.b<0?'少':'多'} ${fmt(Math.abs(10*q.b),1)} 分</td></tr>`;}).join('');
+    $('ssTable').innerHTML=`<thead><tr><th>每月訂購次數</th><th>斜率</th><th>白話</th></tr></thead><tbody>${rows}</tbody>`;
+    $('k43').innerHTML=`<i>t</i>(${SB.raw.dfE}) = ${fmt(s.t,2)}，${peqi(s.p)}${s.p<.05?'':'（不顯著）'}`;
+    $('k43b').innerHTML=`W = ${st.Wsel} 次：斜率 ${fmt(s.b,2)}，<i>SE</i> = ${fmt(s.se,2)}`;
+    const jIn=SB.jn?SB.jn.filter(j=>j>=SB.wmin&&j<=SB.wmax):[];
+    $('k44').innerHTML=jIn.length?`分界點：每月 ${jIn.map(j=>fmt(j,2)).join('、')} 次`:'資料範圍內沒有分界點';
+    let txt='';if(!SB.jn)txt='在所有 W 值下，簡單斜率的顯著性都不會改變。';
+    else if(!jIn.length)txt=`兩個分界點（${SB.jn.map(j=>fmt(j,2)).join('、')}）都在資料範圍（${SB.wmin}～${SB.wmax} 次）外，資料範圍內斜率的顯著性不變。`;
+    else{const s0=SB.slope(SB.wmin).p<.05;txt=jIn.length===1?`在資料範圍（${SB.wmin}～${SB.wmax} 次）內，每月訂購 ${fmt(jIn[0],2)} 次以下時延遲的斜率${s0?'顯著':'不顯著'}，超過後${s0?'不顯著':'顯著'}。`:`W 在兩個分界點之間時斜率${SB.qa>0?'不顯著':'顯著'}。`;}
+    $('jnTxt').textContent=txt;
+    const sA=SB.slope(SB.mw-SB.sw),sZ=SB.slope(SB.mw+SB.sw);
+    $('k51').innerHTML=`延遲的斜率處處都是 ${fmt(SB.add.b[1],2)}`;
+    $('k52').innerHTML=`訂 ${fmt(sA.W,1)} 次（−1SD）：斜率 ${fmt(sA.b,2)}<br>訂 ${fmt(sZ.W,1)} 次（+1SD）：斜率 ${fmt(sZ.b,2)}`;
+    const sp=anaSplit(st.B);
+    if(sp.ok){$('k62c').innerHTML=`<i>R</i>² = ${noLead(fmt(SB.raw.R2,2))}`;$('k62cs').innerHTML=`b₃ 的 <i>t</i> = ${fmt(SB.raw.t[3],2)}`;
+      $('k62s').innerHTML=`<i>R</i>² = ${noLead(fmt(sp.f.R2,2))}`;$('k62ss').innerHTML=`交互作用的 <i>t</i> = ${fmt(sp.f.t[3],2)}`;
+      $('k62txt').innerHTML=`這一筆資料切組後 <i>R</i>² 從 ${noLead(fmt(SB.raw.R2,2))} 降到 ${noLead(fmt(sp.f.R2,2))}，`+(sp.f.t[3]>SB.raw.t[3]?`但交互作用的 <i>t</i> 剛好變大（${fmt(SB.raw.t[3],2)} → ${fmt(sp.f.t[3],2)}）：單一樣本會有運氣成分，要重複抽樣才看得出平均的代價（上方的模擬）。`:`交互作用的 <i>t</i> 也變小（${fmt(SB.raw.t[3],2)} → ${fmt(sp.f.t[3],2)}）。`);}
+    $('k62sim').innerHTML=st.splitSim?`重複抽樣 ${st.splitSim.R} 次（n = ${st.splitSim.n}）：連續抓到 ${Math.round(st.splitSim.pc*100)}%，切組只有 ${Math.round(st.splitSim.ps*100)}%`:'';
     const R=SB.raw,C=SB.cen;
+    $('k71').innerHTML=`未中心化 b₁ = ${fmt(R.b[1],2)}`;$('k71b').innerHTML=`資料裡最少的顧客每月訂 ${SB.wmin} 次，沒有人訂 0 次`;
+    $('k72').innerHTML=`中心化 b₁ = ${fmt(C.b[1],2)}`;$('k72b').innerHTML=`＝ 每月訂 ${fmt(SB.mw,2)} 次（平均）的斜率`;
     const row=(nm,a,b,same)=>`<tr><td>${nm}</td><td class="${same?'hl':''}">${a}</td><td class="${same?'hl':''}">${b}</td></tr>`;
     $('cenTable').innerHTML=`<thead><tr><th></th><th>未中心化</th><th>中心化</th></tr></thead><tbody>
-      ${row('b₀',fmt(R.b[0],2),fmt(C.b[0],2))}${row('b₁（延遲）',fmt(R.b[1],3),fmt(C.b[1],3))}${row('b₂（訂購次數）',fmt(R.b[2],3),fmt(C.b[2],3))}
+      ${row('b₁（延遲）',fmt(R.b[1],3),fmt(C.b[1],3))}${row('b₂（訂購次數）',fmt(R.b[2],3),fmt(C.b[2],3))}
       ${row('b₃（X × W）',fmt(R.b[3],3),fmt(C.b[3],3),true)}${row('b₃ 的 <i>t</i>',fmt(R.t[3],2),fmt(C.t[3],2),true)}${row('<i>R</i>²',noLead(fmt(R.R2,3)),noLead(fmt(C.R2,3)),true)}
       ${row('VIF：X',fmt(SB.vifRaw[0],2),fmt(SB.vifCen[0],2))}${row('VIF：W',fmt(SB.vifRaw[1],2),fmt(SB.vifCen[1],2))}${row('VIF：X × W',fmt(SB.vifRaw[2],2),fmt(SB.vifCen[2],2))}</tbody>`;
-    $('cenTxt').innerHTML=`未中心化時，b₁ = ${fmt(R.b[1],3)} 是「每月訂 <strong>0</strong> 次」的顧客的斜率；中心化後，b₁ = ${fmt(C.b[1],3)} 是「每月訂<strong>平均 ${fmt(SB.mw,2)} 次</strong>」的顧客的斜率。同樣地，b₂ 從「延遲 0 分鐘時」變成「平均延遲 ${fmt(SB.mx,2)} 分鐘時」，訂購次數每多 1 次的差異。`;
+    $('cenTxt').innerHTML=`b₂ 也一樣：從「延遲 0 分鐘時」變成「平均延遲 ${fmt(SB.mx,2)} 分鐘時」，訂購次數每多 1 次的差異（${fmt(R.b[2],3)} → ${fmt(C.b[2],3)}）。`;
   }
-  $('simTxt').innerHTML=st.sim?(()=>{const s60=st.sim.find(s=>s.n===60),s30=st.sim.find(s=>s.n===30);return `b₃ = ${fmt(st.simB3,2)}、n = 60 時，主效果的檢定力約 ${Math.round(s60.pm*100)}%，交互作用約 ${Math.round(s60.pi*100)}%。n = 30 時，有 ${Math.round(s30.wrong*100)}% 的 b₃ 估計值正負號是錯的。`;})():'';
+  const FS=anaB(st.trap?st.T:st.B);
+  if(FS.ok){const L=FS.slope(FS.mw-FS.sw),Hh=FS.slope(FS.mw+FS.sw);$('k83').innerHTML=`低訂購：${peqi(L.p)}　高訂購：${peqi(Hh.p)}<br>兩者的差（b₃）：${peqi(FS.diff.p)}`;}
+  $('trapBtn').textContent=st.trap?'目前資料':'陷阱資料';
+  const CC=anaC(st.C);$('k84a').innerHTML=`b₃ = ${fmt(CC.lin.b[3],3)}`;$('k84as').innerHTML=`${peqi(CC.lin.p[3])}，${CC.lin.p[3]<.05?'顯著（假的）':'不顯著'}`;
+  $('k84b').innerHTML=`b₃ = ${fmt(CC.quad.b[3],3)}`;$('k84bs').innerHTML=`${peqi(CC.quad.p[3])}，${CC.quad.p[3]<.05?'顯著':'不顯著'}`;$('k84r').textContent=noLead(fmt(CC.r,2));
+  $('splitBtn').textContent=st.split?'看連續版':'切成兩組';
+  $('simTxt').innerHTML=st.sim?(()=>{const s60=st.sim.find(s=>s.n===60),s30=st.sim.find(s=>s.n===30);return `n = 60：主效果 ${Math.round(s60.pm*100)}%，交互作用 ${Math.round(s60.pi*100)}%<br>n = 30：${Math.round(s30.wrong*100)}% 的 b₃ 正負號是錯的`;})():'';
   if(SB.ok)renderApa(SB);
-}
-function drawJN(S){
-  const v=$('jnPlot'),w0=Math.min(S.wmin,1),w1=Math.max(S.wmax,20),N=80,pts=[];for(let i=0;i<=N;i++){const W=w0+(w1-w0)*i/N;pts.push(S.slope(W));}
-  const lo=Math.min(0,...pts.map(p=>p.lo)),hi=Math.max(0,...pts.map(p=>p.hi)),box={l:46,r:410,t:14,b:192};
-  const X=W=>box.l+(W-w0)/(w1-w0)*(box.r-box.l),Y=b=>box.b-(b-lo)/(hi-lo)*(box.b-box.t);
-  let g='';
-  // 顯著區間底色
-  for(let i=0;i<N;i++){const p=pts[i];if(p.hi<0||p.lo>0)g+=`<rect x="${X(p.W)}" y="${box.t}" width="${X(pts[i+1].W)-X(p.W)+0.5}" height="${box.b-box.t}" fill="#F3F0FF"/>`;}
-  g+=`<path d="M${pts.map(p=>X(p.W)+' '+Y(p.hi)).join('L')}L${pts.slice().reverse().map(p=>X(p.W)+' '+Y(p.lo)).join('L')}Z" fill="#6C4BEF" fill-opacity=".18"/>`;
-  g+=`<path d="M${pts.map(p=>X(p.W)+' '+Y(p.b)).join('L')}" fill="none" stroke="#6C4BEF" stroke-width="3"/>`;
-  g+=`<line x1="${box.l}" x2="${box.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="#D61FA3" stroke-width="2"/>`;
-  [lo,0,hi].forEach(t=>{g+=`<text x="${box.l-6}" y="${Y(t)+5}" text-anchor="end" font-size="13" fill="#7C819C">${fmt(t,1)}</text>`;});
-  for(let W=Math.ceil(w0/5)*5;W<=w1;W+=5)g+=`<text x="${X(W)}" y="${box.b+18}" text-anchor="middle" font-size="13" fill="#7C819C">${W}</text>`;
-  g+=`<text x="${(box.l+box.r)/2}" y="${box.b+36}" text-anchor="middle" font-size="14" fill="#555B7A">每月訂購次數 W（淡紫底：斜率顯著）</text>`;
-  if(S.jn)S.jn.forEach(j=>{if(j>=w0&&j<=w1)g+=`<line x1="${X(j)}" x2="${X(j)}" y1="${box.t}" y2="${box.b}" stroke="#0A1045" stroke-dasharray="4 3"/><text x="${X(j)+4}" y="${box.t+14}" font-size="13" font-weight="700" fill="#0A1045">${fmt(j,2)}</text>`;});
-  g+=`<line x1="${X(st.Wsel)}" x2="${X(st.Wsel)}" y1="${box.t}" y2="${box.b}" stroke="#D61FA3" stroke-width="2"/>`;
-  v.innerHTML=g;
-  let txt='';if(!S.jn)txt='在所有 W 值下，簡單斜率的顯著性都不會改變。';
-  else{const inr=S.jn.filter(j=>j>=S.wmin&&j<=S.wmax);
-    if(!inr.length)txt=`兩個分界點（${S.jn.map(j=>fmt(j,2)).join('、')}）都在資料範圍（${S.wmin}～${S.wmax} 次）外，資料範圍內斜率的顯著性不變。`;
-    else{const s0=S.slope(S.wmin).p<.05;txt=`分界點 W = ${inr.map(j=>fmt(j,2)).join('、')}。`+(inr.length===1?`在資料範圍（${S.wmin}～${S.wmax} 次）內，每月訂購 ${fmt(inr[0],2)} 次以下時延遲的斜率${s0?'顯著':'不顯著'}，超過後${s0?'不顯著':'顯著'}。`:`W 在兩個分界點之間時斜率${S.qa>0?'不顯著':'顯著'}。`);}}
-  $('jnTxt').textContent=txt;
 }
 
 /* ================= 資料表 ================= */
@@ -1006,23 +1406,30 @@ document.querySelectorAll('.datatable').forEach(tb=>{
 
 /* ================= 2D 互動 ================= */
 function svgPt(el,ev){const pt=el.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(el.getScreenCTM().inverse());}
-const setKey=()=>st.tab<=3?'A':(st.tab===4&&st.dim===2?'B':null);
+const isGuess=()=>st.ch===1&&st.s===1;
+const setKey=()=>st.view==='A'&&!isGuess()?'A':(st.view==='B'?'B':null);
 function nearest2(p){const k=setKey();if(!k||!MAP)return null;let best=null,bd=14;for(const q of st[k]){const d=Math.hypot(MAP.X(q.x)-p.x,MAP.Y(q.y)-p.y);if(d<bd){bd=d;best=q;}}return best;}
-let drag=null,lastTap={id:null,t:0};
+let drag=null,gdrag=null,lastTap={id:null,t:0,x:0,y:0};
 svg.addEventListener('pointerdown',ev=>{
+  if(isGuess()){const S=anaA(st.A);if(!S.ok||!MAP)return;const p=svgPt(svg,ev);let best=null,bd=26;
+    [1,0].forEach(g=>{const h=guessHandle(S,g),d=Math.hypot(MAP.X(h.x)-p.x,MAP.Y(h.y)-p.y);if(d<bd){bd=d;best=g;}});
+    if(best!==null){gdrag={g:best,c:guessHandle(S,best).c};svg.setPointerCapture(ev.pointerId);}return;}
   const k=setKey();if(!k)return;const p=svgPt(svg,ev),hit=nearest2(p),now=performance.now();
   const mark=()=>{if(k==='A')st.preA='edit';else st.preB='edit';};
   if(st.delMode&&k==='A'){if(hit){st.A=st.A.filter(q=>q!==hit);mark();render();}return;}
-  if(hit&&lastTap.id===hit.id&&now-lastTap.t<400){st[k]=st[k].filter(q=>q!==hit);if(st.sel===hit.id)st.sel=null;mark();lastTap={id:null,t:0};render();return;}
-  if(hit){lastTap={id:hit.id,t:now};drag=hit;st.sel=hit.id;svg.setPointerCapture(ev.pointerId);render();return;}
+  if(hit&&lastTap.id===hit.id&&now-lastTap.t<450){st[k]=st[k].filter(q=>q!==hit);if(st.sel===hit.id)st.sel=null;mark();lastTap={id:null,t:0,x:0,y:0};render();return;}
+  if(hit){lastTap={id:hit.id,t:now,x:ev.clientX,y:ev.clientY};drag=hit;st.sel=hit.id;svg.setPointerCapture(ev.pointerId);render();return;}
   if(p.x<M.l||p.x>W-M.r||p.y<M.t||p.y>H-M.b)return;
   const np={id:++uid,x:Math.max(0,Math.round(MAP.iX(p.x))),y:clamp(Math.round(MAP.iY(p.y)),0,100)};
   if(k==='A')np.m=st.addG;else np.w=st.Wsel;
-  st[k].push(np);st.sel=np.id;drag=np;lastTap={id:np.id,t:now};mark();svg.setPointerCapture(ev.pointerId);render();
+  st[k].push(np);st.sel=np.id;drag=np;lastTap={id:np.id,t:now,x:ev.clientX,y:ev.clientY};mark();svg.setPointerCapture(ev.pointerId);render();
 });
-svg.addEventListener('pointermove',ev=>{if(!drag)return;const p=svgPt(svg,ev);drag.x=Math.max(0,Math.round(MAP.iX(clamp(p.x,M.l,W-M.r))));drag.y=clamp(Math.round(MAP.iY(clamp(p.y,M.t,H-M.b))),0,100);if(st.tab<=3)st.preA='edit';else st.preB='edit';render();});
-const endDrag=()=>{drag=null;};svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
-$('delMode').onclick=e=>{st.delMode=!st.delMode;e.currentTarget.setAttribute('aria-pressed',st.delMode);};
+svg.addEventListener('pointermove',ev=>{
+  if(gdrag){const p=svgPt(svg,ev),y=MAP.iY(clamp(p.y,M.t,H-M.b));st.guess[gdrag.g]=clamp((y-gdrag.c.y)/GX[gdrag.g],-4,2);render();return;}
+  if(!drag)return;if(Math.hypot(ev.clientX-lastTap.x,ev.clientY-lastTap.y)>6)lastTap={id:null,t:0,x:0,y:0};
+  const p=svgPt(svg,ev);drag.x=Math.max(0,Math.round(MAP.iX(clamp(p.x,M.l,W-M.r))));drag.y=clamp(Math.round(MAP.iY(clamp(p.y,M.t,H-M.b))),0,100);if(st.view==='A')st.preA='edit';else st.preB='edit';render();});
+const endDrag=()=>{drag=null;gdrag=null;};svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+$('delMode').onclick=e=>{st.delMode=!st.delMode;e.currentTarget.setAttribute('aria-pressed',st.delMode);svg.style.cursor=st.delMode?'not-allowed':'crosshair';};
 $('addGrp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.addG=+b.dataset.g;$('addGrp').querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.classList.toggle('nm',x===b&&b.dataset.g==='0');});});
 
 /* ================= 3D 互動 ================= */
@@ -1031,29 +1438,27 @@ svg3.addEventListener('pointerdown',ev=>{const p=svgPt(svg3,ev);cancelAnimationF
 svg3.addEventListener('pointermove',ev=>{if(!d3)return;const p=svgPt(svg3,ev);V3.th=d3.th+(p.x-d3.sx)*0.01;V3.ph=clamp(d3.ph+(p.y-d3.sy)*0.008,-0.4,Math.PI/2-0.01);V3.mode='free';render();});
 const end3=()=>{d3=null;svg3.classList.remove('dragging');};svg3.addEventListener('pointerup',end3);svg3.addEventListener('pointercancel',end3);
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>goView(b.dataset.view)));
-function setDim(d){st.dim=d;['dimSeg','dimSeg3'].forEach(id=>$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.d===d)));setTab(st.tab,true);}
-['dimSeg','dimSeg3'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDim(+b.dataset.d);}));
+$('morphBtn').onclick=playMorph;
 
 /* ================= 控制項 ================= */
-document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.preset;if(k[0]==='A'){st.A=genA(...PRE[k]);st.preA=k;}else{st.B=genB(...PRE[k]);st.preB=k;}st.sel=null;refit();}));
+function loadPreset(k){if(k[0]==='A'){st.A=genA(...PRE[k]);st.preA=k;}else{st.B=genB(...PRE[k]);st.preB=k;}st.sel=null;refit();}
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{loadPreset(b.dataset.preset);}));
+document.addEventListener('click',e=>{const g=e.target.closest('.step [data-goto]');if(g){const [c,t]=g.dataset.goto.split('-').map(Number);goStep(c,t);}});
+$('resetData').onclick=()=>{st.A=genA(...PRE['A:normal']);st.B=genB(...PRE['B:normal']);st.preA='A:normal';st.preB='B:normal';st.trap=false;st.sel=null;refit();};
 $('wSl').addEventListener('input',e=>{st.Wsel=+e.target.value;render();});
-['showPooled','showAdd'].forEach(id=>$(id).addEventListener('change',render));
-$('effSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.simB3=+b.dataset.b;$('effSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st.sim=null;$('simBtn').textContent='▶ 每種樣本數模擬 400 次';render();});
+$('effSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.simB3=+b.dataset.b;$('effSeg').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));st.simSeed=1;runSim();render();});
 $('simBtn').onclick=()=>{$('simBtn').disabled=true;$('simBtn').textContent='模擬中…';setTimeout(()=>{runSim();$('simBtn').disabled=false;$('simBtn').textContent='▶ 再模擬一次（換一批樣本）';render();},30);};
-$('guessOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const S=anaA(st.A);if(!S.ok)return;
-  const g=+b.dataset.g,d=S.r1.b[1]-S.r0.b[1],ans=Math.abs(d)<0.15?1:(d>0?0:2);st.revealed=true;
-  $('guessOpts').querySelectorAll('button').forEach(x=>{x.classList.toggle('pick',+x.dataset.g===g);x.classList.toggle('right',+x.dataset.g===ans);});
-  $('guessFb').className='feedback'+(g===ans?' ok':'');$('guessFb').textContent=(g===ans?'猜對了！':'很多人會這樣猜，答案其實是 '+'ABC'[ans]+'。')+` 會員的斜率 ${fmt(S.r1.b[1],2)}，非會員 ${fmt(S.r0.b[1],2)}。`;
-  $('afterReveal').hidden=false;render();});
+$('splitBtn').onclick=()=>{st.split=!st.split;render();};
+$('trapBtn').onclick=()=>{st.trap=!st.trap;render();};
 
-/* ================= 第 7 頁 ================= */
+/* ================= 第 9 章 ================= */
 const a2=v=>fmt(v,2);
 const apaP=p=>p<0.001?'<i>p</i> &lt; .001':'<i>p</i> = '+noLead(p.toFixed(3));
 const apaPc=p=>p<0.001?'&lt; .001':noLead(p.toFixed(3));
-const SRC={n:{pg:4,t:'樣本數 <i>n</i>：第 4 頁的訂單筆數。'},b:{pg:5,t:'中心化後的係數 <i>B</i>：b₁、b₂ 是「另一個變數在平均數時」的斜率（第 5 頁）。'},b3:{pg:3,t:'交互作用 b₃：W 每多 1 單位，X 的斜率改變多少（第 3、4 頁）。中心化不會改變它。'},
- se:{pg:3,t:'<i>SE</i>、<i>t</i>、<i>p</i>：第 3 頁係數表的算法。'},dr2:{pg:3,t:'Δ<i>R</i>² 與 <i>F</i> 改變量：階層迴歸第 2 步加入交互作用項後 <i>R</i>² 增加多少；只加一項時 <i>F</i> = <i>t</i>²（第 3 頁）。'},
- ss:{pg:4,t:'簡單斜率 = b₁ + b₃W，<i>SE</i> 用 Var(b₁)、Var(b₃) 與 Cov(b₁, b₃) 計算（第 4 頁）。'},jn:{pg:4,t:'Johnson–Neyman 分界點：簡單斜率由顯著變不顯著的 W 值（第 4 頁研究所延伸）。'},
- r2:{pg:3,t:'各模型的 <i>R</i>² 與整體 <i>F</i>：模型 1 只有主效果，模型 2 加入交互作用項（第 3 頁「拿掉交互作用項」的比較）。'}};
+const SRC={n:{pg:4,s:1,t:'樣本數 <i>n</i>：第 4 章的訂單筆數。'},b:{pg:7,s:2,t:'中心化後的係數 <i>B</i>：b₁、b₂ 是「另一個變數在平均數時」的斜率（第 7 章）。'},b3:{pg:3,s:2,t:'交互作用 b₃：W 每多 1 單位，X 的斜率改變多少（第 3、4 章）。中心化不會改變它。'},
+ se:{pg:3,s:2,t:'<i>SE</i>、<i>t</i>、<i>p</i>：第 3 章第 2 步「看說明」裡係數表的算法。'},dr2:{pg:3,s:4,t:'Δ<i>R</i>² 與 <i>F</i> 改變量：階層迴歸第 2 步加入交互作用項後 <i>R</i>² 增加多少；只加一項時 <i>F</i> = <i>t</i>²（第 3 章）。'},
+ ss:{pg:4,s:3,t:'簡單斜率 = b₁ + b₃W，<i>SE</i> 用 Var(b₁)、Var(b₃) 與 Cov(b₁, b₃) 計算（第 4 章）。'},jn:{pg:4,s:4,t:'Johnson–Neyman 分界點：簡單斜率由顯著變不顯著的 W 值（第 4 章）。'},
+ r2:{pg:3,s:3,t:'各模型的 <i>R</i>² 與整體 <i>F</i>：模型 1 只有主效果，模型 2 加入交互作用項（第 3 章）。'}};
 const sp=(k,h)=>`<span data-src="${k}">${h}</span>`;let srcOn=null;
 function renderApa(S){
   const m=S.cen,a=S.add,df=m.dfE,names=['（常數）','外送延遲（中心化）','每月訂購次數（中心化）','延遲 × 訂購次數'];
@@ -1070,7 +1475,7 @@ function renderApa(S){
     lv.map(({nm,q})=>`<tr><td>${nm}</td><td>${a2(q.W)}</td><td>${sp('ss',a2(q.b))}</td><td>${sp('ss',a2(q.se))}</td><td>${sp('ss',a2(q.t))}</td><td>${sp('ss',apaPc(q.p))}</td><td>${sp('ss',`[${a2(q.lo)}, ${a2(q.hi)}]`)}</td></tr>`).join('')+'</tbody>';
   const jIn=S.jn?S.jn.filter(j=>j>=S.wmin&&j<=S.wmax):[];
   $('apaNote2').innerHTML=jIn.length?`<i>註</i>. ${sp('jn',`Johnson–Neyman 分界點為每月 ${jIn.map(j=>a2(j)).join('、')} 次`)}。`:'<i>註</i>. 在資料範圍內沒有 Johnson–Neyman 分界點。';
-  const sig=m.p[3]<.05,[L,Mi,Hh]=lv.map(o=>o.q);
+  const sig=m.p[3]<.05,[L,,Hh]=lv.map(o=>o.q);
   let z=`本研究以階層迴歸分析每月訂購次數是否調節外送延遲與顧客滿意度的關係（${sp('n','<i>n</i> = '+S.n)}），外送延遲與訂購次數皆先平均數中心化。第一階段放入外送延遲與每月訂購次數，${sp('r2',`<i>R</i>² = ${noLead(a2(a.R2))}，<i>F</i>(2, ${a.dfE}) = ${a2(a.F)}，${apaP(a.pF)}`)}；第二階段加入兩者的交互作用項，`;
   if(sig){
     z+=`解釋量顯著增加，${sp('dr2',`Δ<i>R</i>² = ${noLead(a2(S.dR2))}，<i>F</i>(1, ${df}) = ${a2(S.Fch)}，${apaP(S.pch)}`)}。交互作用項 ${sp('b3','<i>B</i> = '+a2(m.b[3]))}，${sp('se',`<i>SE</i> = ${a2(m.se[3])}`)}，${sp('b3',`95% CI [${a2(m.ciL[3])}, ${a2(m.ciU[3])}]`)}。`;
@@ -1086,7 +1491,7 @@ function renderApa(S){
   if(srcOn)showSrc(srcOn);
 }
 function drawFig(S,lv){
-  const v=$('apaFig'),box={l:52,r:300,t:16,b:220},xs=[S.mx-sd(S.x),S.mx+sd(S.x)],r=S.raw.b,pred=(x,w)=>r[0]+r[1]*x+r[2]*w+r[3]*x*w;
+  const v=$('apaFig'),box={l:56,r:300,t:14,b:200},xs=[S.mx-sd(S.x),S.mx+sd(S.x)],r=S.raw.b,pred=(x,w)=>r[0]+r[1]*x+r[2]*w+r[3]*x*w;
   const ys=lv.flatMap(o=>xs.map(x=>pred(x,o.q.W))),dy=niceDom(ys,{pad:.25});
   const X=x=>box.l+(x-xs[0])/(xs[1]-xs[0])*(box.r-box.l-40)+20,Y=y=>box.b-(y-dy.x0)/(dy.x1-dy.x0)*(box.b-box.t);
   let g=`<line x1="${box.l}" x2="${box.r}" y1="${box.b}" y2="${box.b}" stroke="#0A1045"/><line x1="${box.l}" x2="${box.l}" y1="${box.t}" y2="${box.b}" stroke="#0A1045"/>`;
@@ -1098,15 +1503,15 @@ function drawFig(S,lv){
     g+=`<line x1="315" x2="345" y1="${60+i*26}" y2="${60+i*26}" stroke="${c}" stroke-width="2.4" stroke-dasharray="${da}"/><text x="350" y="${65+i*26}" font-size="13">${nm}</text>`;});
   v.innerHTML=g;
 }
-function showSrc(k){const d=SRC[k];if(!d)return;srcOn=k;document.querySelectorAll('#apaWrap [data-src]').forEach(el=>el.classList.toggle('on',el.dataset.src===k));$('srcBox').innerHTML=`${d.t}<button class="btn" data-goto="${d.pg}">前往第 ${d.pg} 頁 →</button>`;}
-$('apaWrap').addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){setTab(+g.dataset.goto);return;}const el=e.target.closest('[data-src]');if(el)showSrc(el.dataset.src);});
+function showSrc(k){const d=SRC[k];if(!d)return;srcOn=k;document.querySelectorAll('#apaWrap [data-src]').forEach(el=>el.classList.toggle('on',el.dataset.src===k));$('srcBox').innerHTML=`${d.t}<button class="btn" data-goto="${d.pg}-${d.s}">前往第 ${d.pg} 章第 ${d.s} 步 →</button>`;}
+$('apaWrap').addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g){const [c,t]=g.dataset.goto.split('-').map(Number);goStep(c,t);return;}const el=e.target.closest('[data-src]');if(el)showSrc(el.dataset.src);});
 const BUGS=[
  {t:'本研究以調節迴歸分析每月訂購次數是否調節外送延遲與顧客滿意度的關係（<i>n</i> = 60），自變項皆先平均數中心化。'},
  {t:'交互作用項達顯著（<i>p</i> &lt; .05），表示訂購次數會導致延遲的負面影響變小。',e:'兩個問題：只寫 <i>p</i> &lt; .05，沒有報告 <i>B</i>、<i>SE</i>、<i>t</i>(56) 和信賴區間；橫斷面資料不能寫「導致」，應寫「調節了…的關係」。'},
  {t:'交互作用項 <i>B</i> = 0.10，<i>SE</i> = 0.03，<i>t</i>(56) = 3.03，<i>p</i> = .004，95% CI [0.03, 0.17]，Δ<i>R</i>² = .06。'},
  {t:'外送延遲的主效果 <i>B</i> = −0.66，表示所有顧客的延遲每多 1 分鐘，滿意度都平均降低 0.66 分。',e:'有交互作用時，中心化後的 b₁ 是「訂購次數在平均數（約 8 次）時」的簡單斜率，不是所有顧客共同的效果。熟客的斜率只有約 −0.26，新客約 −1.06。'},
  {t:'訂購次數高（+1<i>SD</i>）時延遲的斜率不顯著（<i>p</i> = .161），訂購次數低（−1<i>SD</i>）時顯著（<i>p</i> &lt; .001），這兩個 <i>p</i> 值的對比就證明了調節效果。',e:'調節效果的證據是交互作用項 b₃ 的檢定（上一句），不是兩個簡單斜率一個顯著、一個不顯著。簡單斜率是用來說明方向的。'},
- {t:'中心化後 VIF 明顯下降，因此中心化解決了共線性問題，讓交互作用變得顯著。',e:'中心化前後，b₃ 的 <i>t</i> 和 <i>p</i> 完全相同（第 5 頁）。中心化只讓係數比較好解讀，不會讓交互作用「變得顯著」。'}
+ {t:'中心化後 VIF 明顯下降，因此中心化解決了共線性問題，讓交互作用變得顯著。',e:'中心化前後，b₃ 的 <i>t</i> 和 <i>p</i> 完全相同（第 7 章）。中心化只讓係數比較好解讀，不會讓交互作用「變得顯著」。'}
 ]
 ;
 const NBUG=BUGS.filter(b=>b.e).length;let bugFound=new Set();
@@ -1118,52 +1523,78 @@ function markBug(i){const b=BUGS[i],el=$('bugPara').querySelector(`[data-bug="${
 $('bugPara').addEventListener('click',e=>{const el=e.target.closest('[data-bug]');if(el)markBug(+el.dataset.bug);});
 $('bugReset').onclick=buildBugs;$('bugShow').onclick=()=>BUGS.forEach((b,i)=>{if(b.e)markBug(i);});buildBugs();
 
-/* 路徑圖 */
-(function(){const t=(x,y,s,c='#0A1045',fs=14,w=700)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="${w}" fill="${c}">${s}</text>`;
-  const box=(x,y,s,c)=>`<rect x="${x-34}" y="${y-16}" width="68" height="32" rx="8" fill="#fff" stroke="${c}" stroke-width="2"/>`+t(x,y+5,s,c);
-  const ar=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2"/><path d="M${x2} ${y2}L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)}L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)}Z" fill="${c}"/>`;};
-  let g=t(105,22,'調節','#4B32B8',16,900)+box(40,130,'X','#0A1045')+box(170,130,'Y','#0A1045')+box(105,60,'W','#6C4BEF')+ar(74,130,136,130,'#0A1045')+ar(105,76,105,126,'#6C4BEF')+t(105,175,'W 改變箭頭的強度','#555B7A',13,500);
-  g+=t(315,22,'中介','#A3127B',16,900)+box(250,130,'X','#0A1045')+box(380,130,'Y','#0A1045')+box(315,60,'M','#D61FA3')+ar(266,114,295,78,'#D61FA3')+ar(335,78,364,114,'#D61FA3')+ar(284,130,346,130,'#0A1045')+t(315,175,'X 透過 M 影響 Y','#555B7A',13,500);
-  $('pathFig').innerHTML=g;})();
-
-/* ================= 分頁 ================= */
-const NT=8,tabs=document.querySelectorAll('nav.tabs button');
-function setTab(n,keepScroll){
-  st.tab=n;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==n));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.panel==n));
-  $('main').classList.toggle('full',n===NT);
-  const is3=n===4&&st.dim===3,is7=n===7;
-  svg.toggleAttribute('hidden',is3||is7);svg3.toggleAttribute('hidden',!is3);$('apaWrap').hidden=!is7;
-  $('hint2d').hidden=n>3;$('hint2dB').hidden=!(n===4&&st.dim===2);$('hint3d').hidden=!is3;
-  $('presetA').hidden=n>3;$('presetB').hidden=!(n===4||n===5||n===7);
-  svg.style.cursor=setKey()?'crosshair':'default';
-  if(!is3)cancelAnimationFrame(V3.anim);
-  render();if(!keepScroll){window.scrollTo({top:0});document.querySelector('.side').scrollTop=0;}
+/* ================= 章節與步驟 ================= */
+const STEPS={1:2,2:3,3:4,4:4,5:3,6:2,7:3,8:4,9:4,10:1},CH_MAX=10,tabs=document.querySelectorAll('nav.tabs button');
+const APASEC={1:['secT1','secT2'],2:['secT1','srcBox'],3:['secT2','secFig','srcBox'],4:['secPara','srcBox','secT1']};
+function placeShared(cur){['sh4','sh5'].forEach(id=>{const el=$(id),slot=cur&&cur.querySelector(`.slot[data-for="${id}"]`);if(slot){slot.appendChild(el);el.hidden=false;}else el.hidden=true;});}
+function goStep(ch,s){
+  const prevCh=st.ch;
+  /* 離開章節時，對照用的資料（平行、沒有交互作用）換回原始資料；學生自己改過的資料保留 */
+  if(prevCh!==ch){if(st.preA==='A:parallel'){st.A=genA(...PRE['A:normal']);st.preA='A:normal';refitSilent();}
+    if(st.preB==='B:noint'){st.B=genB(...PRE['B:normal']);st.preB='B:normal';refitB();}}
+  if(prevCh===8&&ch!==8)st.trap=false;
+  st.ch=ch;st.s=s;st.view=viewOf(ch,s);
+  if(ch===1&&s===2)st.revealed=true;
+  if(ch===2&&s===3&&st.preA==='A:normal'){st.A=genA(...PRE['A:parallel']);st.preA='A:parallel';refitSilent();}
+  if(ch===2&&s<3&&st.preA==='A:parallel'){st.A=genA(...PRE['A:normal']);st.preA='A:normal';refitSilent();}
+  if(ch===6&&s===2){st.split=true;if(!st.splitSim)runSplitSim();}
+  if(ch===8&&s===1&&!st.sim)runSim();
+  tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.ch==ch));
+  let cur=null;document.querySelectorAll('.step').forEach(p=>{const on=p.dataset.ch==ch&&p.dataset.s==s;p.classList.toggle('on',on);if(on)cur=p;});
+  placeShared(cur);
+  $('main').classList.toggle('full',ch===CH_MAX);
+  $('stepbar').hidden=(ch===CH_MAX);
+  const v=st.view,is3=v==='3D',isA=v==='APA';
+  svg.toggleAttribute('hidden',is3||isA||v==='QUIZ');svg3.toggleAttribute('hidden',!is3);$('apaWrap').hidden=!isA;
+  if(isA){['secT1','secT2','secFig','secPara','srcBox'].forEach(id=>$(id).hidden=!APASEC[s].includes(id));$('apaWrap').classList.toggle('parafirst',s===4);}
+  $('hintG').hidden=!isGuess();$('hintA').hidden=setKey()!=='A';$('hintB').hidden=setKey()!=='B';$('hint3').hidden=!is3;$('footReset').hidden=(ch===CH_MAX);
+  svg.style.cursor=isGuess()?'ns-resize':(setKey()?(st.delMode?'not-allowed':'crosshair'):'default');
+  if(!is3){cancelAnimationFrame(V3.anim);cancelAnimationFrame(morphAnim);}
+  const N=STEPS[ch];
+  $('dots').innerHTML=Array.from({length:N},(_,i)=>`<button class="dot${i+1===s?' cur':i+1<s?' done':''}" data-s="${i+1}" aria-label="第 ${i+1} 步"></button>`).join('');
+  $('stepLbl').textContent=`第 ${s} 步／共 ${N} 步`;
+  $('prevStep').disabled=(ch===1&&s===1);
+  $('nextStep').textContent=s<N?(ch===1&&s===1?'揭曉 ▶':'下一步 ▶'):(ch<CH_MAX-1?'下一章 ▶':'自我檢測 ▶');
+  if(is3&&s!==2)st.morph=1;
+  render();window.scrollTo({top:0});document.querySelector('.side').scrollTop=0;
+  if(is3){goView(s===3?'front':'obl');if(s===2)playMorph();}
 }
-tabs.forEach(b=>b.addEventListener('click',()=>setTab(+b.dataset.tab)));
-document.querySelector('nav.tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;let n=st.tab+(e.key==='ArrowRight'?1:-1);n=(n-1+NT)%NT+1;setTab(n);tabs[n-1].focus();});
+function refitB(){st.dBx=niceDom(st.B.map(p=>p.x),{min:0});st.dBw=niceDom(st.B.map(p=>p.w),{min:0});st.dBy=niceDom(st.B.map(p=>p.y),{min:0,max:100});}
+function refitSilent(){st.dAx=niceDom(st.A.map(p=>p.x),{min:0});st.dAy=niceDom(st.A.map(p=>p.y),{min:0,max:100});}
+function nextStep(){if(st.s<STEPS[st.ch])goStep(st.ch,st.s+1);else if(st.ch<CH_MAX)goStep(st.ch+1,1);}
+function prevStep(){if(st.s>1)goStep(st.ch,st.s-1);else if(st.ch>1)goStep(st.ch-1,STEPS[st.ch-1]);}
+$('nextStep').onclick=nextStep;$('prevStep').onclick=prevStep;
+$('dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)goStep(st.ch,+b.dataset.s);});
+tabs.forEach(b=>b.addEventListener('click',()=>goStep(+b.dataset.ch,1)));
+document.addEventListener('keydown',e=>{
+  if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();nextStep();}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prevStep();}
+  else if(k==='f'||k==='F'){e.preventDefault();toggleFS();}
+});
 
 /* ================= 自我檢測 ================= */
 const QUIZ=[
  {q:'模型 ŷ = b₀ + b₁X + b₂W + b₃XW 中，b₃ = 0.10（X：延遲分鐘，W：每月訂購次數）。意思是？',o:['延遲每多 1 分鐘，滿意度提高 0.10 分','每月多訂 1 次，延遲對滿意度的斜率增加 0.10（變得比較不負）','訂購次數解釋了 10% 的變異','熟客的滿意度平均高 0.10 分'],a:1,
-  e:'b₃ 是「斜率的斜率」：W 每多 1 單位，X 的簡單斜率改變 b₃。斜率原本是負的，加上正的 b₃ 就變得比較平。'},
+  e:'b₃ 是「斜率的斜率」：W 每多 1 單位，X 的簡單斜率改變 b₃。斜率原本是負的，加上正的 b₃ 就變得比較平（第 4 章）。'},
  {q:'類別調節模型（W = 1 會員、0 非會員）中，b₂ = 0.76。下列解讀何者正確？',o:['會員的平均滿意度比非會員高 0.76 分','會員的斜率比非會員大 0.76','延遲 0 分鐘（準時）時，會員比非會員高 0.76 分','會員身分沒有調節效果'],a:2,
-  e:'有交互作用項時，b₂ 只是 X = 0 那一點的組間差。不同延遲下，兩組差距並不相同，這正是交互作用的意思（第 3 頁）。'},
+  e:'有交互作用項時，b₂ 只是 X = 0 那一點的組間差。不同延遲下，兩組差距並不相同，這正是交互作用的意思（第 3 章第 2 步）。'},
  {q:'把 X 和 W 平均數中心化後，下列何者「不會」改變？',o:['b₁','b₂','X 和 X × W 的 VIF','b₃ 和它的 t 值'],a:3,
-  e:'中心化只是換了原點：b₁、b₂ 的意義改變，相乘項和主效果的相關變小，所以 VIF 下降；但交互作用項的係數、t 值和 R² 都不變（第 5 頁）。'},
+  e:'中心化只是換了原點：b₁、b₂ 的意義改變，相乘項和主效果的相關變小，所以 VIF 下降；但交互作用項的係數、t 值和 R² 都不變（第 7 章）。'},
  {q:'「調節」和「中介」最主要的差別是？',o:['調節問「X 對 Y 的效果在誰身上比較強」；中介問「X 透過什麼影響 Y」','調節一定要用類別變數，中介一定要用連續變數','調節要用 SEM，中介只能用迴歸','兩者是同一件事，只是名稱不同'],a:0,
-  e:'調節變數 W 改變 X→Y 箭頭的強度；中介變數 M 位在 X 和 Y 中間，是 X 造成的結果，再去影響 Y（第 6 頁）。'},
+  e:'調節變數 W 改變 X→Y 箭頭的強度；中介變數 M 位在 X 和 Y 中間，是 X 造成的結果，再去影響 Y（第 8 章第 2 步）。'},
  {q:'熟客組延遲的斜率 p = .07，新客組 p < .001。可以下結論說「熟客身分有調節效果」嗎？',o:['可以，因為一組顯著、一組不顯著','可以，因為兩個 p 值差很多','不行，要直接檢定兩組斜率的差（b₃），兩個 p 值的對比不等於差異顯著','不行，因為熟客組樣本一定比較少'],a:2,
-  e:'「顯著」和「不顯著」之間的差異，本身不一定顯著。判斷調節要看交互作用項 b₃ 的檢定（第 6 頁迷思）。'},
+  e:'「顯著」和「不顯著」之間的差異，本身不一定顯著。判斷調節要看交互作用項 b₃ 的檢定（第 8 章第 3 步）。'},
  {q:'同一筆資料中，為什麼交互作用常常比主效果難檢定出來？',o:['因為交互作用項一定不是常態分配','因為交互作用的效果通常比較小，估計也比較不穩定，需要更大的樣本','因為軟體不會算交互作用的 p 值','因為交互作用只能用在實驗設計'],a:1,
-  e:'第 6 頁的模擬可以看到：同樣的 n，交互作用的檢定力明顯低於主效果；樣本小時，估計值甚至可能正負號相反。'}
+  e:'第 8 章第 1 步的模擬可以看到：同樣的 n，交互作用的檢定力明顯低於主效果；樣本小時，估計值甚至可能正負號相反。'}
 ];
 let answered={};
 function buildQuiz(){answered={};$('quizBox').innerHTML=QUIZ.map((q,i)=>`<div class="q" data-q="${i}"><h3>${i+1}. ${q.q}</h3><div class="opts">${q.o.map((o,j)=>`<button data-j="${j}">${'ABCD'[j]}. ${o}</button>`).join('')}</div><div class="exp"></div></div>`).join('');$('score').textContent='';}
 $('quizBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const box=b.closest('.q'),i=+box.dataset.q;if(answered[i]!==undefined)return;
   const j=+b.dataset.j,q=QUIZ[i];answered[i]=j===q.a;box.querySelectorAll('button').forEach((x,k)=>{if(k===q.a)x.classList.add('right');else if(k===j)x.classList.add('wrong');});
   const ex=box.querySelector('.exp');ex.classList.add('on');ex.innerHTML=`<strong>${j===q.a?'答對了。':'這題很多人會選錯，正確答案是 '+'ABCD'[q.a]+'。'}</strong> ${q.e}`;
-  if(Object.keys(answered).length===QUIZ.length){const c=Object.values(answered).filter(Boolean).length;$('score').textContent=`完成！答對 ${c} / ${QUIZ.length} 題。`+(c<QUIZ.length?' 回到對應的分頁再操作一次，會更有感覺。':'');}});
+  if(Object.keys(answered).length===QUIZ.length){const c=Object.values(answered).filter(Boolean).length;$('score').textContent=`完成！答對 ${c} / ${QUIZ.length} 題。`+(c<QUIZ.length?' 回到對應的章節再操作一次，會更有感覺。':'');}});
 $('quizReset').onclick=buildQuiz;
 
 /* ================= 16:9 縮放與全螢幕 ================= */
@@ -1174,10 +1605,9 @@ window.addEventListener('resize',fitStage);fitStage();
 function toggleFS(){if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();}
 $('fsBtn').onclick=toggleFS;
 document.addEventListener('fullscreenchange',()=>{$('fsBtn').textContent=document.fullscreenElement?'離開全螢幕':'全螢幕';setTimeout(fitStage,50);});
-document.addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!e.ctrlKey&&!e.metaKey){e.preventDefault();toggleFS();}});
 
-buildQuiz();refit();
-window.__jodus={st,anaA,anaB,ols,genA,genB,PRE,runSim,setTab,V3,render};
+buildQuiz();refit();goStep(1,1);
+window.__jodus={st,anaA,anaB,anaSplit,anaC,ols,genA,genB,genC,PRE,runSim,runSplitSim,goStep,V3,render,median};
 window.addEventListener('load',()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});});
 })();
 </script>
